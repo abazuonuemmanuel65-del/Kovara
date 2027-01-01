@@ -1,0 +1,1911 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kovara — Every account. Every device. Protected in one place.</title>
+  <meta name="description" content="One master login to shield your emails, social media, fintech apps, and devices from hackers, phishing, and account takeovers.">
+  <meta name="theme-color" content="#0A1128">
+  <meta property="og:title" content="Kovara — Protected in one place">
+  <meta property="og:description" content="One master login to shield your emails, social media, fintech apps, and devices from hackers, phishing, and account takeovers.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/kovara.css">
+  <script src="assets/js/kovara.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- ======================================================================
+       SVG SPRITE — brand mark and interface icons
+       ====================================================================== -->
+  <svg width="0" height="0" class="pointer-events-none absolute overflow-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="kovara-gradient" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#34D399"/>
+        <stop offset=".55" stop-color="#10B981"/>
+        <stop offset="1" stop-color="#06B6D4"/>
+      </linearGradient>
+      <mask id="kovara-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+        <path d="M24 2.6 43.2 9.4v13.2c0 11-7.9 18.9-19.2 23-11.3-4.1-19.2-12-19.2-23V9.4L24 2.6Z" fill="#fff"/>
+        <path d="M14.8 13.3h5v7.2l8.2-7.2h6.3L24.3 21.9l10 13.1h-6.4L20.7 25.6l-.9.8v8.6h-5V13.3Z" fill="#000"/>
+        <circle cx="25.9" cy="22.7" r="1.55" fill="#fff"/>
+        <path d="M25.3 23.5c.55 1.35.5 2.8-.1 4.35l-.75-.25c-.55-1.4-.5-2.85.1-4.35l.75.25Z" fill="#fff"/>
+      </mask>
+    </defs>
+
+    <symbol id="kovara-mark" viewBox="0 0 48 48">
+      <path d="M24 2.6 43.2 9.4v13.2c0 11-7.9 18.9-19.2 23-11.3-4.1-19.2-12-19.2-23V9.4L24 2.6Z" fill="url(#kovara-gradient)" mask="url(#kovara-cutout)"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4L19 6.8"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.3c0 4.7 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5 7.5-9.7V6L12 3Z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.3c0 4.7 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5 7.5-9.7V6L12 3Z"/><path d="m8.6 12.1 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-shield-x" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.3c0 4.7 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5 7.5-9.7V6L12 3Z"/><path d="m9.5 9.5 5 5m0-5-5 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="3.8"/><path d="m10.8 12.8 8.7-8.7m-3.2 3.2 2.2 2.2m1.2-4.4 2.2 2.2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z"/></symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 19v-3m5 3v-7m5 7V9m5 10V5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.2 8.2 0 0 1-12.2 7.2L3.5 20.5l1.8-4.7A8.2 8.2 0 1 1 20.5 11.5Z"/><path d="M8.5 11.5h.01m3.49 0h.01m3.49 0h.01"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.8a4.2 4.2 0 0 0-4.2-4.2H6.2A4.2 4.2 0 0 0 2 18.2V20"/><circle cx="9" cy="7.5" r="3.5"/><path d="M22 20v-1.8a4.2 4.2 0 0 0-3.1-4.1M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="m12 14 3.5-4.5"/><path d="M12 13.3v.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5h3M11 18.5h2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20M9.5 19.5l.5-4M14.5 19.5l-.5-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.3 4.2 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3.2v.01"/></symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13m0 3.2v.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5m0-9v.01"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12l1-8Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.2L4 8.5M4 4.5v4h4M4 13a8 8 0 0 0 14.6 4.2L20 15.5M20 19.5v-4h-4"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m5-4 4-4-4-4m4 4H9"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18H7Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-smartphone-check" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="m9.5 11.5 1.8 1.8 3.3-3.6M11 18.5h2"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6M12 12v.01"/></symbol>
+
+    <symbol id="i-social-facebook" viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></symbol>
+    <symbol id="i-social-x" viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5Z"/></symbol>
+    <symbol id="i-social-instagram" viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.686.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0Zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06Zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162ZM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4Zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439Z"/></symbol>
+    <symbol id="i-social-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></symbol>
+    <symbol id="i-social-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+    <symbol id="i-social-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></symbol>
+  </svg>
+
+  <!-- ======================================================================
+       LANDING PAGE
+       ====================================================================== -->
+  <div id="landing-view">
+    <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.06]">
+      <div class="container-kv flex h-[72px] items-center justify-between gap-4">
+        <a href="#top" class="inline-flex shrink-0 items-center gap-2.5" aria-label="Kovara home">
+          <svg class="h-9 w-9" aria-hidden="true"><use href="#kovara-mark"/></svg>
+          <span class="font-sans text-[22px] font-semibold leading-none tracking-[-0.02em] text-white">Kovara</span>
+        </a>
+
+        <nav class="hidden items-center gap-7 xl:flex" aria-label="Primary">
+          <a href="#why" class="nav-link">Why Kovara</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+
+        <div class="hidden items-center gap-2 xl:flex">
+          <button type="button" class="btn btn-sm px-4 text-slate-200 hover:bg-white/[0.07] hover:text-white" data-open-dashboard>Sign in</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-signup data-plan="starter">Protect My Accounts Free</button>
+        </div>
+
+        <div class="flex items-center gap-2 xl:hidden">
+          <button type="button" class="btn btn-sm px-4 text-slate-200 hover:bg-white/[0.07] hover:text-white" data-open-dashboard>Sign in</button>
+          <button type="button" id="mobile-menu-toggle" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white transition hover:bg-white/10" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu">
+            <svg class="icon h-5 w-5" id="mobile-menu-open-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="icon hidden h-5 w-5" id="mobile-menu-close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-white/10 bg-midnight/95 backdrop-blur-2xl xl:hidden">
+        <nav class="container-kv flex flex-col gap-1 py-4" aria-label="Mobile">
+          <a href="#why" class="mobile-link" data-mobile-link>Why Kovara <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#features" class="mobile-link" data-mobile-link>Features <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#how-it-works" class="mobile-link" data-mobile-link>How It Works <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#dashboard-tour" class="mobile-link" data-mobile-link>Dashboard tour <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#pricing" class="mobile-link" data-mobile-link>Pricing <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#faq" class="mobile-link" data-mobile-link>FAQ <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <div class="mt-3 grid grid-cols-1 gap-2 border-t border-white/10 pt-4">
+            <button type="button" class="btn btn-primary btn-md w-full" data-open-signup data-plan="starter">Protect My Accounts Free</button>
+            <button type="button" class="btn btn-ghost-light btn-md w-full" data-open-dashboard>Sign in to dashboard</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ================================================================
+           HERO
+           ================================================================ -->
+      <section id="top" class="hero-backdrop relative isolate overflow-hidden pt-[72px] text-white">
+        <div class="bg-grid-white mask-fade-center pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -left-32 top-24 h-[26rem] w-[26rem] rounded-full bg-emerald-mint/20 blur-[120px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-24 top-10 h-[30rem] w-[30rem] rounded-full bg-cyan-electric/20 blur-[130px]" aria-hidden="true"></div>
+
+        <div class="container-kv relative grid grid-cols-1 items-center gap-14 pb-20 pt-14 sm:pt-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:pb-28 lg:pt-20 xl:gap-14">
+          <div class="relative z-10 max-w-[38rem]">
+            <div class="hero-enter inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.05] py-1.5 pl-2 pr-4 text-xs font-semibold text-slate-200 backdrop-blur">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300">
+                <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-shield-check"/></svg>
+              </span>
+              Your personal cyber command center
+            </div>
+
+            <h1 class="hero-enter hero-delay-1 mt-6 font-display text-[clamp(2.65rem,5.3vw,4.65rem)] font-semibold leading-[0.99] tracking-[-0.04em] text-white">
+              Every account.<br>
+              Every device.<br>
+              <span class="text-gradient-brand">Protected in<br class="hidden sm:block"> one place.</span>
+            </h1>
+
+            <p class="hero-enter hero-delay-2 mt-6 max-w-[34rem] text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              One master login to shield your emails, social media, fintech apps, and devices from hackers, phishing, and account takeovers.
+            </p>
+
+            <div class="hero-enter hero-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button type="button" class="btn btn-primary btn-lg w-full sm:w-auto" data-open-signup data-plan="starter">
+                Protect My Accounts Free
+                <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <a href="#how-it-works" class="btn btn-ghost-light btn-lg w-full sm:w-auto">
+                See How It Works
+                <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </a>
+            </div>
+
+            <p class="hero-enter hero-delay-4 mt-6 text-[13px] font-medium leading-6 text-slate-400">
+              No credit card required <span class="mx-1.5 text-emerald-mint">•</span> Set up in 2 minutes <span class="mx-1.5 text-emerald-mint">•</span> Built for modern digital life
+            </p>
+          </div>
+
+          <!-- Product preview -->
+          <div class="hero-enter hero-delay-3 relative z-10 mx-auto w-full max-w-[35rem] lg:mx-0">
+            <div class="pointer-events-none absolute -inset-8 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(6,182,212,0.28),transparent_72%)] blur-2xl" aria-hidden="true"></div>
+
+            <div class="relative rounded-[2rem] border border-white/10 bg-slate-navy/70 p-2 shadow-[0_45px_120px_-36px_rgba(6,182,212,0.42)] backdrop-blur-xl">
+              <div class="overflow-hidden rounded-[1.55rem] border border-white/10 bg-midnight/95">
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="h-2.5 w-2.5 rounded-full bg-coral-red/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-gold/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-mint/80"></span>
+                  </div>
+                  <div class="flex min-w-0 items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1 text-[10px] font-medium text-slate-400">
+                    <svg class="icon h-3 w-3 text-emerald-mint" aria-hidden="true"><use href="#i-lock"/></svg>
+                    <span class="truncate">app.usekovara.com</span>
+                  </div>
+                  <span class="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
+                    <span class="relative flex h-1.5 w-1.5">
+                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-mint opacity-70"></span>
+                      <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>
+                    </span>
+                    Live
+                  </span>
+                </div>
+
+                <div class="p-4 sm:p-6">
+                  <div class="flex flex-col gap-5 min-[430px]:flex-row min-[430px]:items-center">
+                    <div class="relative mx-auto h-[7.75rem] w-[7.75rem] shrink-0 min-[430px]:mx-0">
+                      <svg class="h-full w-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
+                        <circle class="score-ring-progress" data-ring-progress cx="60" cy="60" r="52" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="8"/>
+                      </svg>
+                      <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="font-display text-[1.75rem] font-semibold leading-none text-white" data-bind="score">92%</span>
+                        <span class="mt-1 text-[8px] font-bold uppercase tracking-[0.17em] text-emerald-300">Safety Score</span>
+                      </div>
+                    </div>
+                    <div class="min-w-0 flex-1 text-center min-[430px]:text-left">
+                      <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300">Live Safety Score</p>
+                      <p class="mt-2 font-display text-[1.3rem] font-semibold leading-[1.2] tracking-[-0.02em] text-white sm:text-[1.45rem]">
+                        Your digital life is <span data-bind="score">92%</span> protected.
+                      </p>
+                      <button type="button" class="btn risk-cta btn-sm mt-4" data-open-demo-risks data-risk-cta>
+                        <span data-bind="risk-label">Fix 2 Security Risks</span>
+                        <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 grid grid-cols-2 gap-2.5">
+                    <div class="rounded-2xl border border-white/[0.07] bg-white/[0.035] px-3.5 py-3">
+                      <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                        <svg class="icon h-3.5 w-3.5 text-cyan-300" aria-hidden="true"><use href="#i-users"/></svg>
+                        Protected accounts
+                      </div>
+                      <p class="mt-1.5 font-display text-lg font-semibold text-white"><span data-bind="accounts-protected">2 of 3</span></p>
+                    </div>
+                    <div class="rounded-2xl border border-white/[0.07] bg-white/[0.035] px-3.5 py-3">
+                      <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                        <svg class="icon h-3.5 w-3.5 text-cyan-300" aria-hidden="true"><use href="#i-smartphone-check"/></svg>
+                        Clean devices
+                      </div>
+                      <p class="mt-1.5 font-display text-lg font-semibold text-white"><span data-bind="devices-protected">2 of 2</span></p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 space-y-2">
+                    <div class="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-3.5 py-2.5">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-coral-red/15 text-rose-300">
+                        <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-shield-x"/></svg>
+                      </span>
+                      <p class="min-w-0 flex-1 truncate text-xs text-slate-300">Blocked suspicious phishing link</p>
+                      <span class="shrink-0 text-[10px] font-semibold text-slate-500">10:42 AM</span>
+                    </div>
+                    <div class="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-3.5 py-2.5">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300">
+                        <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-radar"/></svg>
+                      </span>
+                      <p class="min-w-0 flex-1 truncate text-xs text-slate-300">Dark web scan: 0 new password leaks</p>
+                      <span class="shrink-0 text-[10px] font-semibold text-slate-500">Yesterday</span>
+                    </div>
+                  </div>
+
+                  <button type="button" class="group mt-4 flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-xs font-semibold text-slate-200 transition hover:border-cyan-electric/40 hover:bg-cyan-electric/10 hover:text-white" data-open-dashboard>
+                    <span class="inline-flex min-w-0 items-center gap-2">
+                      <span class="relative flex h-2 w-2 shrink-0">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-mint opacity-60"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-mint"></span>
+                      </span>
+                      <span class="truncate">Try the live demo</span>
+                      <span class="hidden whitespace-nowrap font-normal text-slate-500 xl:inline">· demo data</span>
+                    </span>
+                    <span class="inline-flex shrink-0 items-center gap-1 text-cyan-300">Open dashboard <svg class="icon h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating proof cards -->
+            <div class="float-card absolute -top-10 right-2 z-20 hidden w-[13.5rem] items-start gap-3 rounded-2xl border border-white/70 bg-white p-3.5 text-midnight shadow-[0_28px_60px_-22px_rgba(0,0,0,0.65)] sm:flex lg:-right-4 xl:-right-8" aria-hidden="true">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-coral-red/10 text-coral-red">
+                <svg class="icon h-[1.1rem] w-[1.1rem]" aria-hidden="true"><use href="#i-shield-x"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-bold leading-tight">Phishing link blocked</span>
+                <span class="mt-1 block text-[11px] leading-snug text-slate-500">Fake bank alert stopped</span>
+              </span>
+            </div>
+
+            <div class="float-card-alt absolute -bottom-12 -left-2 z-20 hidden items-center gap-3 rounded-2xl border border-emerald-mint/25 bg-[#0d1832]/95 p-3.5 text-white shadow-[0_28px_60px_-22px_rgba(0,0,0,0.7)] backdrop-blur sm:flex lg:-left-6" aria-hidden="true">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-mint/15 text-emerald-300">
+                <svg class="icon h-[1.1rem] w-[1.1rem]" aria-hidden="true"><use href="#i-radar"/></svg>
+              </span>
+              <span>
+                <span class="block text-xs font-bold leading-tight">Dark web scan complete</span>
+                <span class="mt-1 block text-[11px] leading-snug text-slate-400">0 new password leaks found</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TRUST STRIP
+           ================================================================ -->
+      <section class="border-b border-slate-200/80 bg-white" aria-label="Trust and security highlights">
+        <div class="container-kv flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:gap-10">
+          <p class="shrink-0 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Built on trust</p>
+          <div class="grid flex-1 grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+              <span class="text-[13px] font-semibold leading-tight text-charcoal">NDPA-minded privacy</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <span class="text-[13px] font-semibold leading-tight text-charcoal">AES-256 at rest</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+              <span class="text-[13px] font-semibold leading-tight text-charcoal">TLS 1.3 in transit</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-key"/></svg></span>
+              <span class="text-[13px] font-semibold leading-tight text-charcoal">Read-only OAuth</span>
+            </div>
+            <div class="col-span-2 flex items-center gap-2.5 sm:col-span-1">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="text-[13px] font-semibold leading-tight text-charcoal">Built for Nigeria &amp; Africa</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           WHY KOVARA
+           ================================================================ -->
+      <section id="why" class="relative overflow-hidden bg-cloud py-20 sm:py-24 lg:py-32">
+        <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-emerald-mint/10 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-20 bottom-6 h-80 w-80 rounded-full bg-cyan-electric/10 blur-3xl" aria-hidden="true"></div>
+
+        <div class="container-kv relative grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+          <div class="reveal order-2 lg:order-1">
+            <div class="relative mx-auto max-w-[35rem]">
+              <div class="absolute -inset-5 rounded-[2.75rem] bg-gradient-to-br from-emerald-mint/20 via-cyan-electric/10 to-transparent blur-2xl" aria-hidden="true"></div>
+              <div class="relative overflow-hidden rounded-[2.1rem] border border-white/10 bg-midnight p-5 text-white shadow-[0_46px_100px_-42px_rgba(10,17,40,0.75)] sm:p-7">
+                <div class="bg-grid-white pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+                <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-electric/20 blur-3xl" aria-hidden="true"></div>
+
+                <div class="relative flex items-center justify-between gap-3">
+                  <div class="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-emerald-300">
+                      <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-activity"/></svg>
+                    </span>
+                    Live security map
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-mint/25 bg-emerald-mint/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>
+                    All connected
+                  </span>
+                </div>
+
+                <div class="relative mt-3 h-[360px] overflow-hidden rounded-[1.55rem] border border-white/[0.07] bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.16),rgba(10,17,40,0)_62%)] sm:h-[410px]">
+                  <div class="ring-orbit absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/[0.13] sm:h-[340px] sm:w-[340px]">
+                    <span class="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-electric shadow-[0_0_14px_rgba(6,182,212,0.95)]"></span>
+                  </div>
+                  <div class="ring-orbit-reverse absolute left-1/2 top-1/2 h-[205px] w-[205px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.08] sm:h-[240px] sm:w-[240px]">
+                    <span class="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-emerald-mint shadow-[0_0_12px_rgba(16,185,129,0.95)]"></span>
+                  </div>
+
+                  <div class="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 sm:h-44 sm:w-44" aria-hidden="true">
+                    <span class="shield-ping absolute inset-0 rounded-[2.5rem] border border-emerald-mint/30"></span>
+                  </div>
+                  <div class="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2rem] border border-white/15 bg-slate-navy/95 shadow-[0_0_65px_rgba(16,185,129,0.42)] backdrop-blur sm:h-28 sm:w-28">
+                    <svg class="h-[4.2rem] w-[4.2rem] sm:h-20 sm:w-20" aria-hidden="true"><use href="#kovara-mark"/></svg>
+                  </div>
+
+                  <div class="absolute left-0 top-5 z-20 flex items-center gap-2 rounded-2xl border border-white/10 bg-[#0f1a35]/90 px-2.5 py-2 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur sm:left-2 sm:top-6 sm:gap-2.5 sm:px-3 sm:py-2.5">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-coral-red/15 text-rose-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                    <span><span class="block text-[11px] font-semibold leading-tight text-white sm:text-xs">Gmail</span><span class="block text-[9px] font-medium text-emerald-300 sm:text-[10px]">Protected</span></span>
+                  </div>
+                  <div class="absolute right-0 top-10 z-20 flex items-center gap-2 rounded-2xl border border-white/10 bg-[#0f1a35]/90 px-2.5 py-2 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur sm:right-2 sm:top-6 sm:gap-2.5 sm:px-3 sm:py-2.5">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-electric/15 text-cyan-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-users"/></svg></span>
+                    <span><span class="block text-[11px] font-semibold leading-tight text-white sm:text-xs">Social profiles</span><span class="block text-[9px] font-medium text-emerald-300 sm:text-[10px]">Protected</span></span>
+                  </div>
+                  <div class="absolute bottom-[3.7rem] left-0 z-20 flex items-center gap-2 rounded-2xl border border-white/10 bg-[#0f1a35]/90 px-2.5 py-2 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur sm:bottom-20 sm:left-2 sm:gap-2.5 sm:px-3 sm:py-2.5">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-gold/15 text-amber-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-credit-card"/></svg></span>
+                    <span><span class="block text-[11px] font-semibold leading-tight text-white sm:text-xs">Fintech apps</span><span class="block text-[9px] font-medium text-emerald-300 sm:text-[10px]">Protected</span></span>
+                  </div>
+                  <div class="absolute bottom-[3.2rem] right-0 z-20 flex items-center gap-2 rounded-2xl border border-white/10 bg-[#0f1a35]/90 px-2.5 py-2 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur sm:bottom-[4.25rem] sm:right-2 sm:gap-2.5 sm:px-3 sm:py-2.5">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-mint/15 text-emerald-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-cloud"/></svg></span>
+                    <span><span class="block text-[11px] font-semibold leading-tight text-white sm:text-xs">Cloud drives</span><span class="block text-[9px] font-medium text-emerald-300 sm:text-[10px]">Protected</span></span>
+                  </div>
+                  <div class="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/10 bg-[#0f1a35]/90 px-2.5 py-2 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur sm:bottom-3 sm:gap-2.5 sm:px-3 sm:py-2.5">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-electric/15 text-cyan-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+                    <span><span class="block text-[11px] font-semibold leading-tight text-white sm:text-xs">Work tools</span><span class="block text-[9px] font-medium text-emerald-300 sm:text-[10px]">Protected</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal order-1 lg:order-2" style="--reveal-delay: 100ms">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">Why Kovara?</p>
+            <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.06] tracking-[-0.035em] text-midnight sm:text-[2.75rem]">
+              Hackers only need one weak link.<br class="hidden sm:block">
+              <span class="text-cyan-700">You get one smart shield.</span>
+            </h2>
+            <p class="mt-6 max-w-[36rem] text-base leading-8 text-slate-600 sm:text-[1.0625rem]">
+              Your digital life is spread across dozens of apps—from Gmail and WhatsApp to banking platforms, cloud drives, and work tools. Hackers only need one weak link to break in. Kovara acts as your personal cyber command center, connecting your accounts and devices into a single smart shield that spots threats before damage is done.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-key"/></svg></span>
+                <p class="mt-3 text-sm font-bold leading-snug text-midnight">One master login</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+                <p class="mt-3 text-sm font-bold leading-snug text-midnight">One smart shield</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+                <p class="mt-3 text-sm font-bold leading-snug text-midnight">One live Safety Score</p>
+              </div>
+            </div>
+
+            <a href="#features" class="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-cyan-700 transition hover:text-midnight">
+              See what&rsquo;s inside Kovara
+              <svg class="icon h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FEATURES
+           ================================================================ -->
+      <section id="features" class="relative isolate overflow-hidden bg-midnight py-20 text-white sm:py-24 lg:py-32">
+        <div class="bg-grid-white mask-fade-center pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -left-24 top-1/4 h-[26rem] w-[26rem] rounded-full bg-emerald-mint/10 blur-[120px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-cyan-electric/10 blur-[120px]" aria-hidden="true"></div>
+
+        <div class="container-kv relative">
+          <div class="reveal mx-auto max-w-[46rem] text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Inside the shield</p>
+            <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[2.85rem]">What You Get Inside Kovara</h2>
+            <p class="mx-auto mt-5 max-w-[38rem] text-base leading-7 text-slate-400">Four layers of protection working quietly together — so threats get stopped before they reach you.</p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-5 lg:mt-16 lg:grid-cols-12 lg:gap-6">
+            <!-- Feature 01 -->
+            <article class="feature-card reveal lg:col-span-7">
+              <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-mint/10 blur-3xl" aria-hidden="true"></div>
+              <div class="relative flex items-start justify-between gap-4">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-mint/25 bg-emerald-mint/10 text-emerald-300">
+                  <svg class="icon h-[1.4rem] w-[1.4rem]" aria-hidden="true"><use href="#i-activity"/></svg>
+                </span>
+                <span class="font-display text-sm font-semibold tracking-[0.08em] text-white/25">01</span>
+              </div>
+              <div class="relative mt-6 grid flex-1 grid-cols-1 gap-6 xl:grid-cols-[1.08fr_0.92fr] xl:items-center">
+                <div>
+                  <h3 class="font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-white">24/7 Account &amp; Breach Monitoring</h3>
+                  <p class="mt-3 text-[15px] leading-7 text-slate-400">Get instant alerts on your phone or email the second your login details, phone number, or email appear in a data leak or suspicious login attempt.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-midnight/70 p-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-amber-gold"></span> Live alert</span>
+                    <span class="rounded-full bg-amber-gold/10 px-2 py-1 text-[10px] font-semibold text-amber-300">High priority</span>
+                  </div>
+                  <div class="mt-3 flex items-start gap-3 rounded-xl bg-white/[0.04] p-3">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-gold/15 text-amber-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-bell"/></svg></span>
+                    <div>
+                      <p class="text-xs font-semibold leading-snug text-white">Login details found in a new data leak</p>
+                      <p class="mt-1 text-[11px] leading-snug text-slate-400">Alert sent to your phone &amp; email</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 02 -->
+            <article class="feature-card reveal lg:col-span-5" style="--reveal-delay: 90ms">
+              <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-cyan-electric/10 blur-3xl" aria-hidden="true"></div>
+              <div class="relative flex items-start justify-between gap-4">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-electric/25 bg-cyan-electric/10 text-cyan-300">
+                  <svg class="icon h-[1.4rem] w-[1.4rem]" aria-hidden="true"><use href="#i-laptop"/></svg>
+                </span>
+                <span class="font-display text-sm font-semibold tracking-[0.08em] text-white/25">02</span>
+              </div>
+              <div class="relative mt-6 flex flex-1 flex-col">
+                <h3 class="font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-white">Cross-Device Threat Defense</h3>
+                <p class="mt-3 text-[15px] leading-7 text-slate-400">Link your Android, iPhone, Windows, or Mac devices to detect malicious downloads, spyware, and risky Wi-Fi networks in real time.</p>
+                <div class="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-midnight/70 p-3">
+                  <div class="flex items-center gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>Android</div>
+                  <div class="flex items-center gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>iPhone</div>
+                  <div class="flex items-center gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>Windows</div>
+                  <div class="flex items-center gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>Mac</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 03 -->
+            <article class="feature-card reveal lg:col-span-5" style="--reveal-delay: 60ms">
+              <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-coral-red/10 blur-3xl" aria-hidden="true"></div>
+              <div class="relative flex items-start justify-between gap-4">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-coral-red/25 bg-coral-red/10 text-rose-300">
+                  <svg class="icon h-[1.4rem] w-[1.4rem]" aria-hidden="true"><use href="#i-link"/></svg>
+                </span>
+                <span class="font-display text-sm font-semibold tracking-[0.08em] text-white/25">03</span>
+              </div>
+              <div class="relative mt-6 flex flex-1 flex-col">
+                <h3 class="font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-white">Anti-Phishing &amp; Scam Link Shield</h3>
+                <p class="mt-3 text-[15px] leading-7 text-slate-400">Automatically block fake bank alerts, fraudulent investment links, and malicious attachments before they trick you into giving up access.</p>
+                <div class="mt-6 rounded-2xl border border-coral-red/20 bg-coral-red/[0.07] p-3.5">
+                  <div class="flex items-start gap-3">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-coral-red/15 text-rose-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-shield-x"/></svg></span>
+                    <div>
+                      <p class="text-xs font-semibold leading-snug text-white">Fake bank alert blocked</p>
+                      <p class="mt-1 text-[11px] leading-snug text-slate-400">Malicious link stopped before you could tap it</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 04 -->
+            <article class="feature-card reveal lg:col-span-7" style="--reveal-delay: 120ms">
+              <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-amber-gold/10 blur-3xl" aria-hidden="true"></div>
+              <div class="relative flex items-start justify-between gap-4">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-gold/25 bg-amber-gold/10 text-amber-300">
+                  <svg class="icon h-[1.4rem] w-[1.4rem]" aria-hidden="true"><use href="#i-zap"/></svg>
+                </span>
+                <span class="font-display text-sm font-semibold tracking-[0.08em] text-white/25">04</span>
+              </div>
+              <div class="relative mt-6 grid flex-1 grid-cols-1 gap-6 xl:grid-cols-[1.08fr_0.92fr] xl:items-center">
+                <div>
+                  <h3 class="font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-white">One-Click Lockdown</h3>
+                  <p class="mt-3 text-[15px] leading-7 text-slate-400">Spot unusual activity? Trigger an instant emergency lockdown across your linked sessions and follow guided recovery steps in seconds.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-midnight/70 p-3.5">
+                  <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] p-3">
+                    <div>
+                      <p class="text-xs font-semibold text-white">Emergency lockdown</p>
+                      <p class="mt-1 text-[11px] leading-snug text-slate-400">End sessions across linked accounts</p>
+                    </div>
+                    <span class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-coral-red p-1" aria-hidden="true"><span class="ml-auto h-5 w-5 rounded-full bg-white shadow"></span></span>
+                  </div>
+                  <div class="mt-2.5 flex items-center gap-2 px-1 text-[11px] font-medium text-emerald-300">
+                    <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-check"/></svg>
+                    Guided recovery steps ready
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           HOW IT WORKS
+           ================================================================ -->
+      <section id="how-it-works" class="bg-white py-20 sm:py-24 lg:py-32">
+        <div class="container-kv">
+          <div class="reveal mx-auto max-w-[44rem] text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">How It Works</p>
+            <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.035em] text-midnight sm:text-[2.85rem]">How It Works in <span class="text-cyan-700">3 Simple Steps</span></h2>
+            <p class="mx-auto mt-5 max-w-[36rem] text-base leading-7 text-slate-600">From sign-up to round-the-clock protection in less time than it takes to make coffee.</p>
+          </div>
+
+          <div class="relative mt-12 lg:mt-16">
+            <div class="pointer-events-none absolute left-[16.6%] right-[16.6%] top-[4.25rem] hidden border-t-2 border-dashed border-slate-200 lg:block" aria-hidden="true"></div>
+
+            <ol class="relative grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+              <li class="reveal group relative flex flex-col rounded-[1.75rem] border border-slate-200 bg-cloud/70 p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-electric/30 hover:bg-white hover:shadow-card sm:p-8">
+                <div class="flex items-start justify-between gap-4">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-midnight text-white shadow-[0_12px_28px_-14px_rgba(10,17,40,0.7)]">
+                    <svg class="icon h-[1.35rem] w-[1.35rem]" aria-hidden="true"><use href="#i-key"/></svg>
+                  </span>
+                  <span class="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.04em] text-slate-200">01</span>
+                </div>
+                <h3 class="mt-7 font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] text-midnight">Create Your Kovara Vault</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-7 text-slate-600">Sign up with your primary email and enable biometric or authenticator protection on your master account.</p>
+                <div class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-cyan-700">
+                  <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-clock"/></svg>
+                  Under 2 minutes
+                </div>
+              </li>
+
+              <li class="reveal group relative flex flex-col rounded-[1.75rem] border border-slate-200 bg-cloud/70 p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-electric/30 hover:bg-white hover:shadow-card sm:p-8" style="--reveal-delay: 90ms">
+                <div class="flex items-start justify-between gap-4">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-midnight text-white shadow-[0_12px_28px_-14px_rgba(10,17,40,0.7)]">
+                    <svg class="icon h-[1.35rem] w-[1.35rem]" aria-hidden="true"><use href="#i-link"/></svg>
+                  </span>
+                  <span class="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.04em] text-slate-200">02</span>
+                </div>
+                <h3 class="mt-7 font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] text-midnight">Connect Your Accounts &amp; Devices</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-7 text-slate-600">Safely link your email accounts, social profiles, and personal devices using encrypted read-only security permissions—Kovara never stores your raw passwords.</p>
+                <div class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-cyan-700">
+                  <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-lock"/></svg>
+                  Read-only &amp; encrypted
+                </div>
+              </li>
+
+              <li class="reveal group relative flex flex-col rounded-[1.75rem] border border-slate-200 bg-cloud/70 p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-electric/30 hover:bg-white hover:shadow-card sm:p-8" style="--reveal-delay: 180ms">
+                <div class="flex items-start justify-between gap-4">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-midnight text-white shadow-[0_12px_28px_-14px_rgba(10,17,40,0.7)]">
+                    <svg class="icon h-[1.35rem] w-[1.35rem]" aria-hidden="true"><use href="#i-gauge"/></svg>
+                  </span>
+                  <span class="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.04em] text-slate-200">03</span>
+                </div>
+                <h3 class="mt-7 font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] text-midnight">Stay Protected Automatically</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-7 text-slate-600">Kovara runs quietly in the background, monitoring threats 24/7 and giving you a simple live Safety Score from one dashboard.</p>
+                <div class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-cyan-700">
+                  <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-shield-check"/></svg>
+                  Automatic, 24/7 protection
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           DASHBOARD SHOWCASE
+           ================================================================ -->
+      <section id="dashboard-tour" class="relative isolate overflow-hidden bg-midnight py-20 text-white sm:py-24 lg:py-32">
+        <div class="bg-grid-white mask-fade-center pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-28 top-10 h-[28rem] w-[28rem] rounded-full bg-cyan-electric/15 blur-[120px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -left-24 bottom-0 h-[24rem] w-[24rem] rounded-full bg-emerald-mint/10 blur-[120px]" aria-hidden="true"></div>
+
+        <div class="container-kv relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 xl:gap-16">
+          <div class="reveal">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Your cyber command center</p>
+            <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[2.75rem]">See everything.<br>Fix what matters.<br><span class="text-gradient-brand">In one place.</span></h2>
+            <p class="mt-6 max-w-[30rem] text-base leading-8 text-slate-400">No confusing dashboards or security jargon. Kovara turns millions of threat signals into one clear Safety Score — and tells you exactly what to do next.</p>
+
+            <ul class="mt-7 space-y-3.5">
+              <li class="flex items-start gap-3 text-[15px] text-slate-200">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-check"/></svg></span>
+                A live Safety Score that&rsquo;s easy to understand
+              </li>
+              <li class="flex items-start gap-3 text-[15px] text-slate-200">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-check"/></svg></span>
+                Every connected account and device at a glance
+              </li>
+              <li class="flex items-start gap-3 text-[15px] text-slate-200">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-check"/></svg></span>
+                Plain-English alerts with guided one-tap fixes
+              </li>
+              <li class="flex items-start gap-3 text-[15px] text-slate-200">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-check"/></svg></span>
+                Emergency lockdown when seconds count
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-primary btn-lg mt-8 w-full sm:w-auto" data-open-dashboard>
+              Explore the live dashboard
+              <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <p class="mt-3 text-xs font-medium text-slate-500">Interactive demo &middot; no sign-up needed</p>
+          </div>
+
+          <div class="reveal" style="--reveal-delay: 120ms">
+            <div class="relative mx-auto max-w-[44rem]">
+              <div class="pointer-events-none absolute -inset-6 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(6,182,212,0.24),transparent_74%)] blur-2xl" aria-hidden="true"></div>
+
+              <div class="relative rounded-[2.1rem] border border-white/10 bg-white/[0.06] p-2 shadow-[0_45px_110px_-36px_rgba(0,0,0,0.85)] backdrop-blur sm:p-3" aria-hidden="true">
+                <div class="overflow-hidden rounded-[1.55rem] border border-slate-200 bg-cloud text-charcoal">
+                  <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-5">
+                    <div class="flex items-center gap-2.5">
+                      <svg class="h-6 w-6" aria-hidden="true"><use href="#kovara-mark"/></svg>
+                      <span class="font-sans text-sm font-semibold tracking-[-0.02em] text-midnight">Kovara</span>
+                      <span class="hidden h-5 w-px bg-slate-200 sm:block"></span>
+                      <span class="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-cloud px-2.5 py-1 text-[10px] font-semibold text-slate-600 sm:inline-flex">
+                        <svg class="icon h-3 w-3 text-emerald-600" aria-hidden="true"><use href="#i-user"/></svg>
+                        Personal
+                        <svg class="icon h-3 w-3 text-slate-400" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="relative flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500">
+                        <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-bell"/></svg>
+                        <span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-coral-red ring-2 ring-white"></span>
+                      </span>
+                      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-mint to-cyan-electric text-[11px] font-bold text-midnight">A</span>
+                    </div>
+                  </div>
+
+                  <div class="p-4 sm:p-5">
+                    <div class="flex flex-col gap-4 rounded-[1.3rem] bg-midnight p-4 text-white min-[520px]:flex-row min-[520px]:items-center sm:gap-5 sm:p-5">
+                      <div class="relative mx-auto h-[5.75rem] w-[5.75rem] shrink-0 min-[520px]:mx-0">
+                        <svg class="h-full w-full -rotate-90" viewBox="0 0 120 120">
+                          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="9"/>
+                          <circle class="score-ring-progress" data-ring-progress cx="60" cy="60" r="52" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="8"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                          <span class="font-display text-xl font-semibold leading-none" data-bind="score">92%</span>
+                          <span class="mt-1 text-[7px] font-bold uppercase tracking-[0.16em] text-emerald-300">Safety Score</span>
+                        </div>
+                      </div>
+                      <div class="min-w-0 text-center min-[520px]:text-left">
+                        <p class="text-[9px] font-bold uppercase tracking-[0.17em] text-emerald-300">Live Safety Score</p>
+                        <p class="mt-1.5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] sm:text-xl">Your digital life is <span data-bind="score">92%</span> protected.</p>
+                        <span class="risk-cta btn btn-sm mt-3 px-3.5 py-2 text-[11px]" data-risk-cta><span data-bind="risk-label">Fix 2 Security Risks</span></span>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
+                          <svg class="h-5 w-6" viewBox="0 0 32 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M2 22h5V11L0 6v13.8C0 21.3.9 22 2 22Z"/>
+                            <path fill="#34A853" d="M25 22h5c1.1 0 2-.7 2-2.2V6l-7 5v11Z"/>
+                            <path fill="#EA4335" d="M0 6.1V6C0 3.7 2.6 2.4 4.4 4L7 6.1l9 6.8 9-6.8 2.6-2.1C29.4 2.4 32 3.7 32 6v.1l-7 5.2-9 6.7-9-6.7L0 6.1Z"/>
+                          </svg>
+                        </span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block truncate text-xs font-bold text-midnight">Gmail</span>
+                          <span class="block truncate text-[10px] text-slate-500">user@gmail.com</span>
+                        </span>
+                        <span class="badge badge-green">Protected</span>
+                      </div>
+                      <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-midnight text-white">
+                          <svg class="icon-fill h-3.5 w-3.5" aria-hidden="true"><use href="#i-social-x"/></svg>
+                        </span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block truncate text-xs font-bold text-midnight">X / Twitter</span>
+                          <span class="block truncate text-[10px] text-slate-500">@username</span>
+                        </span>
+                        <span class="badge badge-green">Protected</span>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700">
+                        <svg class="icon h-[1.1rem] w-[1.1rem]" aria-hidden="true"><use href="#i-phone"/></svg>
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <p class="text-xs font-bold text-midnight">iPhone 15 Pro</p>
+                          <span class="badge badge-green">Clean</span>
+                        </div>
+                        <p class="mt-0.5 text-[10px] text-slate-500">Last Scan: Today, 10:15 AM</p>
+                      </div>
+                      <span class="hidden text-[11px] font-bold text-cyan-700 sm:inline">Scan Now</span>
+                    </div>
+
+                    <div class="mt-3 flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5">
+                      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-coral-red/10 text-coral-red">
+                        <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-shield-x"/></svg>
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <p class="text-[11px] font-medium leading-relaxed text-slate-700">Blocked suspicious phishing link disguised as a bank alert.</p>
+                        <p class="mt-1 text-[10px] font-semibold text-slate-400">10:42 AM &middot; Live activity</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="float-card absolute -bottom-5 -left-3 z-20 hidden items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-navy/95 px-3.5 py-3 text-white shadow-2xl backdrop-blur sm:flex lg:-left-6" aria-hidden="true">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-mint/15 text-emerald-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                <span><span class="block text-[11px] font-bold leading-tight">AES-256 + TLS 1.3</span><span class="mt-0.5 block text-[10px] text-slate-400">Encrypted by default</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TRUST & COMPLIANCE
+           ================================================================ -->
+      <section id="trust" class="bg-white py-20 sm:py-24 lg:py-32">
+        <div class="container-kv">
+          <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <div class="max-w-[42rem]">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">Trust &amp; compliance</p>
+              <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.035em] text-midnight sm:text-[2.75rem]">Trusted by design. Built for how Africa connects.</h2>
+            </div>
+            <p class="max-w-[27rem] text-base leading-7 text-slate-600">Security only counts when it fits your life. Kovara is engineered for local realities — from instant WhatsApp alerts to low-data background checks and flexible billing.</p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+            <article class="trust-card reveal">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">NDPA</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-midnight">NDPA privacy commitment</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-6 text-slate-600">Kovara processes your personal data lawfully, fairly, and transparently in line with the Nigeria Data Protection Act (NDPA).</p>
+              <button type="button" class="legal-link mt-5 inline-flex items-center gap-1.5 self-start text-sm" data-legal="ndpa">Read our NDPA commitment <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </article>
+
+            <article class="trust-card reveal" style="--reveal-delay: 70ms">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">AES-256</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Encrypted end to end</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-6 text-slate-600">AES-256 encryption at rest and TLS 1.3 in transit protect your data at every step. Kovara never sees or stores your raw passwords.</p>
+              <button type="button" class="legal-link mt-5 inline-flex items-center gap-1.5 self-start text-sm" data-legal="security">Security &amp; encryption <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </article>
+
+            <article class="trust-card reveal" style="--reveal-delay: 140ms">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-gold/10 text-amber-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-credit-card"/></svg></span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">Local payments</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Payments made local</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-6 text-slate-600">Recurring Naira subscriptions through Paystack and Flutterwave. Pay by card, bank transfer, or USSD — no international card required.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-white">Paystack</span>
+                <span class="rounded-full bg-cyan-50 px-3 py-1.5 text-[11px] font-bold text-cyan-800 ring-1 ring-inset ring-cyan-100">Flutterwave</span>
+              </div>
+            </article>
+
+            <article class="trust-card reveal">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">Pro</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Alerts that reach you</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-6 text-slate-600">Instant WhatsApp, SMS, and email alerts when an account is at risk — so you know the moment a takeover is attempted, even when you&rsquo;re offline from email.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-100">WhatsApp</span>
+                <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-100">SMS</span>
+                <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-100">Email</span>
+              </div>
+            </article>
+
+            <article class="trust-card reveal" style="--reveal-delay: 70ms">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-signal"/></svg></span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">&lt; 5MB / month</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Low-Data Mode</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-6 text-slate-600">Background device checks consume under 5MB per month on mobile networks, so always-on protection never drains your data.</p>
+              <div class="mt-5 flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+                <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="block h-full w-[18%] rounded-full bg-emerald-mint"></span></span>
+                <span class="text-[11px] font-bold text-slate-500">Data-light by design</span>
+              </div>
+            </article>
+
+            <article class="trust-card reveal" style="--reveal-delay: 140ms">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-gold/10 text-amber-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-globe"/></svg></span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">Pan-African</span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Multi-currency billing</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-6 text-slate-600">Pay in NGN, USD, GHS, KES, or ZAR — built for pan-African expansion from day one.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-full bg-cloud px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-slate-200">NGN</span>
+                <span class="rounded-full bg-cloud px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-slate-200">USD</span>
+                <span class="rounded-full bg-cloud px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-slate-200">GHS</span>
+                <span class="rounded-full bg-cloud px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-slate-200">KES</span>
+                <span class="rounded-full bg-cloud px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-inset ring-slate-200">ZAR</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PRICING
+           ================================================================ -->
+      <section id="pricing" class="relative overflow-hidden bg-cloud py-20 sm:py-24 lg:py-32">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white to-transparent" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-emerald-mint/10 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-cyan-electric/10 blur-3xl" aria-hidden="true"></div>
+
+        <div class="container-kv relative">
+          <div class="reveal mx-auto max-w-[44rem] text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">Pricing</p>
+            <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.035em] text-midnight sm:text-[2.85rem]">Simple, Transparent Pricing</h2>
+            <p class="mx-auto mt-5 max-w-[34rem] text-base leading-7 text-slate-600">Start free. Upgrade when you&rsquo;re ready for complete, real-time protection for you or the people you care about.</p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 items-stretch gap-5 lg:mt-16 lg:grid-cols-3 xl:gap-6">
+            <!-- Starter -->
+            <article class="reveal flex flex-col rounded-[1.9rem] border border-slate-200 bg-white p-6 shadow-card sm:p-8">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-midnight">
+                  <svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-user"/></svg>
+                </span>
+                <span class="rounded-full bg-emerald-mint/10 px-3 py-1.5 text-[11px] font-bold text-emerald-700">Free Forever</span>
+              </div>
+              <p class="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Starter</p>
+              <h3 class="mt-2 font-display text-[2.35rem] font-semibold leading-none tracking-[-0.04em] text-midnight">Free Forever</h3>
+              <p class="mt-3 min-h-[3rem] text-sm leading-6 text-slate-600">For individuals getting started with basic account safety</p>
+
+              <div class="my-6 h-px bg-slate-100"></div>
+
+              <ul class="space-y-3.5 text-sm leading-6 text-slate-700">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  Protect up to 3 connected accounts &amp; 1 device
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  Instant dark-web &amp; breach alerts
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  Weekly security health report
+                </li>
+              </ul>
+
+              <div class="mt-auto pt-8">
+                <button type="button" class="btn btn-outline btn-md w-full" data-open-signup data-plan="starter">
+                  Get Started Free
+                  <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
+                <p class="mt-3 text-center text-xs font-medium text-slate-500">No credit card required</p>
+              </div>
+            </article>
+
+            <!-- Pro -->
+            <article class="reveal relative flex flex-col overflow-hidden rounded-[1.9rem] border border-emerald-mint/25 bg-midnight p-6 text-white shadow-[0_42px_90px_-36px_rgba(10,17,40,0.7)] sm:p-8" style="--reveal-delay: 80ms">
+              <div class="bg-grid-white pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+              <div class="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full bg-cyan-electric/25 blur-3xl" aria-hidden="true"></div>
+              <div class="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emerald-mint/15 blur-3xl" aria-hidden="true"></div>
+
+              <div class="relative flex flex-1 flex-col">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-mint/25 bg-emerald-mint/10 text-emerald-300">
+                    <svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-shield-check"/></svg>
+                  </span>
+                  <span class="rounded-full bg-gradient-to-r from-emerald-mint to-cyan-electric px-3 py-1.5 text-[11px] font-bold text-midnight">Most Popular</span>
+                </div>
+                <p class="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Kovara Pro</p>
+                <div class="mt-2 flex flex-wrap items-end gap-x-2 gap-y-1">
+                  <h3 class="font-display text-[2.65rem] font-semibold leading-none tracking-[-0.04em] text-white">₦3,500</h3>
+                  <span class="pb-1 text-sm font-medium text-slate-400">/ month</span>
+                </div>
+                <p class="mt-2 text-sm font-semibold text-slate-200">or $3.50/mo</p>
+                <p class="mt-3 min-h-[3rem] text-sm leading-6 text-slate-400">Complete, real-time antivirus and account defense</p>
+
+                <div class="my-6 h-px bg-white/10"></div>
+
+                <ul class="space-y-3.5 text-sm leading-6 text-slate-200">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    Unlimited connected accounts &amp; up to 5 devices
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    Real-time anti-phishing &amp; malicious link blocker
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    Instant SMS, WhatsApp &amp; email hijack alerts
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-300"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    Priority emergency account recovery support
+                  </li>
+                </ul>
+
+                <div class="mt-auto pt-8">
+                  <button type="button" class="btn btn-primary btn-md w-full" data-open-signup data-plan="pro">
+                    Start 14-Day Free Trial
+                    <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                  </button>
+                  <p class="mt-3 text-center text-xs font-medium text-slate-500">No credit card required today</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Family / Team -->
+            <article class="reveal flex flex-col rounded-[1.9rem] border border-slate-200 bg-white p-6 shadow-card sm:p-8" style="--reveal-delay: 160ms">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-gold/10 text-amber-700">
+                  <svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-users"/></svg>
+                </span>
+                <span class="rounded-full bg-amber-gold/10 px-3 py-1.5 text-[11px] font-bold text-amber-700">Households &amp; teams</span>
+              </div>
+              <p class="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Kovara Family / Team</p>
+              <div class="mt-2 flex flex-wrap items-end gap-x-2 gap-y-1">
+                <h3 class="font-display text-[2.65rem] font-semibold leading-none tracking-[-0.04em] text-midnight">₦9,500</h3>
+                <span class="pb-1 text-sm font-medium text-slate-500">/ month</span>
+              </div>
+              <p class="mt-2 text-sm font-semibold text-slate-600">or $9.50/mo</p>
+              <p class="mt-3 min-h-[3rem] text-sm leading-6 text-slate-600">Keep your household or small business safe</p>
+
+              <div class="my-6 h-px bg-slate-100"></div>
+
+              <ul class="space-y-3.5 text-sm leading-6 text-slate-700">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  Up to 5 members &amp; 20 devices
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  Shared family scam alerts &amp; central admin dashboard
+                </li>
+              </ul>
+
+              <div class="mt-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-cloud/80 p-3.5">
+                <div class="flex shrink-0 -space-x-2.5" aria-hidden="true">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-mint text-xs font-bold text-midnight ring-2 ring-white">A</span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-electric text-xs font-bold text-midnight ring-2 ring-white">T</span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-amber-gold text-xs font-bold text-midnight ring-2 ring-white">Z</span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-midnight text-xs font-bold text-white ring-2 ring-white">+2</span>
+                </div>
+                <p class="text-xs leading-snug text-slate-600"><span class="font-bold text-midnight">5 seats. 20 devices.</span><br>One shared shield for everyone.</p>
+              </div>
+
+              <div class="mt-auto pt-8">
+                <button type="button" class="btn btn-dark btn-md w-full" data-open-signup data-plan="family">
+                  Protect Your Team
+                  <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
+                <p class="mt-3 text-center text-xs font-medium text-slate-500">Built for families &amp; small businesses</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mt-8 flex flex-col items-center justify-center gap-2 text-center text-xs font-medium text-slate-500 sm:flex-row sm:flex-wrap sm:gap-x-4">
+            <span class="inline-flex items-center gap-1.5"><svg class="icon h-3.5 w-3.5 text-emerald-600" aria-hidden="true"><use href="#i-lock"/></svg> Secured by Paystack &amp; Flutterwave</span>
+            <span class="hidden text-slate-300 sm:inline" aria-hidden="true">•</span>
+            <span>Cards, bank transfer &amp; USSD</span>
+            <span class="hidden text-slate-300 sm:inline" aria-hidden="true">•</span>
+            <span>Billed in NGN, USD, GHS, KES or ZAR</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FAQ
+           ================================================================ -->
+      <section id="faq" class="bg-white py-20 sm:py-24 lg:py-32">
+        <div class="container-kv grid grid-cols-1 gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-20">
+          <div class="reveal lg:sticky lg:top-28 lg:self-start">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">FAQ</p>
+            <h2 class="mt-4 font-display text-[2.15rem] font-semibold leading-[1.05] tracking-[-0.035em] text-midnight sm:text-[2.75rem]">Frequently Asked Questions</h2>
+            <p class="mt-5 max-w-[24rem] text-base leading-7 text-slate-600">Everything you need to know before you lock down your digital life.</p>
+
+            <div class="mt-8 max-w-[22rem] rounded-[1.5rem] border border-slate-200 bg-cloud/80 p-5">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <div>
+                  <p class="text-sm font-bold text-midnight">Still have a question?</p>
+                  <p class="mt-0.5 text-xs text-slate-500">A real person is ready to help.</p>
+                </div>
+              </div>
+              <a href="mailto:support@usekovara.com" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-cyan-700 transition hover:text-midnight">
+                support@usekovara.com
+                <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal space-y-3.5" data-faq>
+            <div class="faq-item is-open" data-faq-item>
+              <h3>
+                <button type="button" class="faq-trigger" id="faq-trigger-1" aria-expanded="true" aria-controls="faq-panel-1" data-faq-trigger>
+                  <span>Does Kovara see or store my passwords?</span>
+                  <span class="faq-icon" aria-hidden="true"><svg class="icon h-4 w-4"><use href="#i-plus"/></svg></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1" aria-hidden="false">
+                <div>
+                  <p class="px-5 pb-6 text-[15px] leading-7 text-slate-600 sm:px-7">No. Kovara uses encrypted OAuth tokens and zero-knowledge security checks to monitor login health and breach exposure without ever seeing or storing your passwords.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item>
+              <h3>
+                <button type="button" class="faq-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2" data-faq-trigger>
+                  <span>Will it slow down my phone or laptop?</span>
+                  <span class="faq-icon" aria-hidden="true"><svg class="icon h-4 w-4"><use href="#i-plus"/></svg></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-6 text-[15px] leading-7 text-slate-600 sm:px-7">Not at all. Because Kovara runs its heavy threat intelligence in the cloud, it uses minimal battery and mobile data.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-item>
+              <h3>
+                <button type="button" class="faq-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3" data-faq-trigger>
+                  <span>Which accounts can I connect?</span>
+                  <span class="faq-icon" aria-hidden="true"><svg class="icon h-4 w-4"><use href="#i-plus"/></svg></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" aria-hidden="true">
+                <div>
+                  <p class="px-5 pb-6 text-[15px] leading-7 text-slate-600 sm:px-7">You can connect major email providers (Gmail, Outlook, Yahoo), social platforms (Instagram, X, Facebook, LinkedIn, TikTok), cloud storage, and Windows, macOS, Android, and iOS devices.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FINAL CTA
+           ================================================================ -->
+      <section class="bg-white pb-20 sm:pb-24 lg:pb-28">
+        <div class="container-kv">
+          <div class="reveal relative isolate overflow-hidden rounded-[2.25rem] bg-midnight px-5 py-16 text-center text-white shadow-[0_46px_100px_-38px_rgba(10,17,40,0.65)] sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+            <div class="bg-grid-white mask-fade-center pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-emerald-mint/20 blur-[100px]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-cyan-electric/20 blur-[110px]" aria-hidden="true"></div>
+            <svg class="pointer-events-none absolute -right-10 top-1/2 hidden h-[24rem] w-[24rem] -translate-y-1/2 opacity-[0.08] lg:block" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 2.6 43.2 9.4v13.2c0 11-7.9 18.9-19.2 23-11.3-4.1-19.2-12-19.2-23V9.4L24 2.6Z" fill="none" stroke="#fff" stroke-width="1.2"/>
+              <path d="M14.8 13.3h5v7.2l8.2-7.2h6.3L24.3 21.9l10 13.1h-6.4L20.7 25.6l-.9.8v8.6h-5V13.3Z" fill="none" stroke="#fff" stroke-width="1"/>
+            </svg>
+
+            <div class="relative mx-auto max-w-[44rem]">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+                <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-shield-check"/></svg>
+                Your shield is ready
+              </span>
+              <h2 class="mt-5 font-display text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3rem]">Ready to Lock Down Your Digital Life?</h2>
+              <p class="mx-auto mt-5 max-w-[34rem] text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">Don&rsquo;t wait until an account is compromised. Connect your first account in under two minutes.</p>
+              <button type="button" class="btn btn-primary btn-lg mt-8 w-full sm:w-auto" data-open-signup data-plan="starter">
+                Create Your Free Kovara Account
+                <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <p class="mt-4 text-xs font-medium text-slate-400">No credit card required <span class="mx-1 text-slate-600">•</span> Set up in 2 minutes <span class="mx-1 text-slate-600">•</span> Cancel anytime</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="relative overflow-hidden bg-midnight pb-8 pt-16 text-slate-400 sm:pt-20">
+      <div class="bg-grid-white pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-cyan-electric/10 blur-[110px]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-emerald-mint/10 blur-[110px]" aria-hidden="true"></div>
+
+      <div class="container-kv relative">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.65fr_0.85fr_1fr] lg:gap-10 xl:gap-14">
+          <!-- Brand -->
+          <div>
+            <a href="#top" class="inline-flex items-center gap-2.5" aria-label="Kovara home">
+              <svg class="h-9 w-9" aria-hidden="true"><use href="#kovara-mark"/></svg>
+              <span class="font-sans text-[22px] font-semibold leading-none tracking-[-0.02em] text-white">Kovara</span>
+            </a>
+            <p class="mt-5 max-w-[21rem] text-sm leading-7 text-slate-400">Every account. Every device. Protected in one place. Your personal cyber command center for modern digital life.</p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-2.5">
+              <a href="https://x.com/usekovara" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-electric/40 hover:bg-cyan-electric/10 hover:text-white" aria-label="Kovara on X (@usekovara)">
+                <svg class="icon-fill h-4 w-4" aria-hidden="true"><use href="#i-social-x"/></svg>
+              </a>
+              <a href="https://www.instagram.com/usekovara" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-electric/40 hover:bg-cyan-electric/10 hover:text-white" aria-label="Kovara on Instagram (@usekovara)">
+                <svg class="icon-fill h-4 w-4" aria-hidden="true"><use href="#i-social-instagram"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/company/kovara" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-electric/40 hover:bg-cyan-electric/10 hover:text-white" aria-label="Kovara on LinkedIn">
+                <svg class="icon-fill h-4 w-4" aria-hidden="true"><use href="#i-social-linkedin"/></svg>
+              </a>
+              <a href="https://www.tiktok.com/@usekovara" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-electric/40 hover:bg-cyan-electric/10 hover:text-white" aria-label="Kovara on TikTok (@usekovara)">
+                <svg class="icon-fill h-4 w-4" aria-hidden="true"><use href="#i-social-tiktok"/></svg>
+              </a>
+              <a href="https://github.com/kovara-security" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-electric/40 hover:bg-cyan-electric/10 hover:text-white" aria-label="Kovara Security on GitHub">
+                <svg class="icon-fill h-4 w-4" aria-hidden="true"><use href="#i-social-github"/></svg>
+              </a>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold text-slate-300"><svg class="icon h-3.5 w-3.5 text-emerald-300" aria-hidden="true"><use href="#i-lock"/></svg>AES-256</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold text-slate-300"><svg class="icon h-3.5 w-3.5 text-cyan-300" aria-hidden="true"><use href="#i-shield-check"/></svg>TLS 1.3</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold text-slate-300"><svg class="icon h-3.5 w-3.5 text-emerald-300" aria-hidden="true"><use href="#i-file-text"/></svg>NDPA</span>
+            </div>
+          </div>
+
+          <!-- Product -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Product</h3>
+            <ul class="mt-5 space-y-3 text-sm">
+              <li><a href="#why" class="transition hover:text-white">Why Kovara</a></li>
+              <li><a href="#features" class="transition hover:text-white">Features</a></li>
+              <li><a href="#how-it-works" class="transition hover:text-white">How It Works</a></li>
+              <li><a href="#pricing" class="transition hover:text-white">Pricing</a></li>
+              <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
+              <li><button type="button" class="text-left transition hover:text-white" data-open-dashboard>Live dashboard demo</button></li>
+            </ul>
+          </div>
+
+          <!-- Trust & legal -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Trust &amp; legal</h3>
+            <ul class="mt-5 space-y-3 text-sm">
+              <li><button type="button" class="text-left transition hover:text-white" data-legal="security">Security &amp; Encryption</button></li>
+              <li><button type="button" class="text-left transition hover:text-white" data-legal="privacy">Privacy Policy</button></li>
+              <li><button type="button" class="text-left transition hover:text-white" data-legal="terms">Terms of Service</button></li>
+              <li><button type="button" class="text-left transition hover:text-white" data-legal="ndpa">NDPA Compliance</button></li>
+              <li><a href="mailto:security@usekovara.com?subject=Responsible%20disclosure" class="transition hover:text-white">Responsible Disclosure</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-white">Talk to a human</h3>
+            <ul class="mt-5 space-y-4 text-sm">
+              <li>
+                <a href="mailto:hello@usekovara.com" class="group inline-flex items-start gap-2.5 transition hover:text-white">
+                  <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-slate-300 transition group-hover:bg-emerald-mint/15 group-hover:text-emerald-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                  <span><span class="block font-semibold text-slate-200">hello@usekovara.com</span><span class="mt-0.5 block text-xs text-slate-500">General inquiries</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:support@usekovara.com" class="group inline-flex items-start gap-2.5 transition hover:text-white">
+                  <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-slate-300 transition group-hover:bg-cyan-electric/15 group-hover:text-cyan-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                  <span><span class="block font-semibold text-slate-200">support@usekovara.com</span><span class="mt-0.5 block text-xs text-slate-500">Customer help</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:security@usekovara.com" class="group inline-flex items-start gap-2.5 transition hover:text-white">
+                  <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-slate-300 transition group-hover:bg-coral-red/15 group-hover:text-rose-300"><svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+                  <span><span class="block font-semibold text-slate-200">security@usekovara.com</span><span class="mt-0.5 block text-xs text-slate-500">Vulnerability reports &amp; emergency lockouts</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compliance statement -->
+        <div class="mt-12 rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-5 sm:p-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-mint/20 bg-emerald-mint/10 text-emerald-300"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+            <div class="space-y-2.5 text-xs leading-6 text-slate-400 sm:text-[13px]">
+              <p><strong class="font-semibold text-slate-200">NDPA compliance statement:</strong> Kovara is committed to processing personal data lawfully, fairly, and transparently in line with the Nigeria Data Protection Act (NDPA). We apply privacy-by-design principles, collect only what we need to keep your accounts safe, and give you control over your personal data. <button type="button" class="legal-link-dark font-semibold text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition hover:text-white hover:decoration-cyan-300" data-legal="ndpa">Read our NDPA commitment</button></p>
+              <p><strong class="font-semibold text-slate-200">Security &amp; encryption:</strong> AES-256 encryption at rest and TLS 1.3 in transit. Connected accounts use encrypted, read-only OAuth tokens (or read-only security permissions), and Kovara never views or stores your raw passwords. <button type="button" class="legal-link-dark font-semibold text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition hover:text-white hover:decoration-cyan-300" data-legal="security">Security &amp; Encryption</button> <span class="mx-1 text-slate-600">·</span> <button type="button" class="legal-link-dark font-semibold text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition hover:text-white hover:decoration-cyan-300" data-legal="privacy">Privacy Policy</button> <span class="mx-1 text-slate-600">·</span> <button type="button" class="legal-link-dark font-semibold text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition hover:text-white hover:decoration-cyan-300" data-legal="terms">Terms of Service</button></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 lg:flex-row lg:items-center lg:justify-between">
+          <p>&copy; <span id="copyright-year">2026</span> Kovara. All rights reserved. Built for modern digital life.</p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="font-medium text-slate-400">usekovara.com</span>
+            <span class="hidden h-3 w-px bg-white/10 sm:block" aria-hidden="true"></span>
+            <span>Paystack &middot; Flutterwave</span>
+            <span class="hidden h-3 w-px bg-white/10 sm:block" aria-hidden="true"></span>
+            <span>Made for Nigeria &amp; Africa</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       POST-LOGIN DASHBOARD (interactive front-end demo)
+       ====================================================================== -->
+  <div id="dashboard-view" class="dashboard-view hidden min-h-screen text-charcoal" aria-label="Kovara dashboard demo">
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+      <div class="mx-auto flex h-[72px] w-full max-w-[1320px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
+        <div class="flex min-w-0 items-center gap-2.5 sm:gap-4">
+          <button type="button" class="inline-flex shrink-0 items-center gap-2.5 rounded-xl" data-close-dashboard aria-label="Back to Kovara website">
+            <svg class="h-9 w-9" aria-hidden="true"><use href="#kovara-mark"/></svg>
+            <span class="hidden font-sans text-[22px] font-semibold leading-none tracking-[-0.02em] text-midnight md:inline">Kovara</span>
+          </button>
+          <span class="hidden h-7 w-px bg-slate-200 sm:block" aria-hidden="true"></span>
+
+          <!-- Workspace switcher -->
+          <div class="relative" data-dropdown="workspace">
+            <button type="button" class="workspace-trigger flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-white pl-1.5 pr-2.5 text-[13px] font-semibold text-midnight shadow-sm transition hover:border-slate-300" data-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Switch workspace">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700">
+                <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-user" data-workspace-icon/></svg>
+              </span>
+              <span class="max-w-[7.5rem] truncate" data-workspace-label>Personal</span>
+              <svg class="icon h-3.5 w-3.5 text-slate-400" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="dropdown-menu absolute left-0 top-[calc(100%+0.6rem)] z-50 hidden w-[18.5rem] rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_28px_70px_-24px_rgba(10,17,40,0.42)]" data-dropdown-menu role="menu" aria-label="Workspace">
+              <p class="px-3 pb-2 pt-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Switch workspace</p>
+              <button type="button" class="workspace-option is-active" role="menuitemradio" aria-checked="true" data-workspace-option="personal">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-user"/></svg></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-semibold text-midnight">Personal</span>
+                  <span class="block truncate text-xs text-slate-500">Your accounts and devices</span>
+                </span>
+                <svg class="icon h-4 w-4 text-emerald-600" data-workspace-check aria-hidden="true"><use href="#i-check"/></svg>
+              </button>
+              <button type="button" class="workspace-option mt-0.5" role="menuitemradio" aria-checked="false" data-workspace-option="family">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-users"/></svg></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-semibold text-midnight">Family &amp; Team</span>
+                  <span class="block truncate text-xs text-slate-500">Shared protection for up to 5 members</span>
+                </span>
+                <svg class="icon hidden h-4 w-4 text-emerald-600" data-workspace-check aria-hidden="true"><use href="#i-check"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Quick action -->
+          <button type="button" class="inline-flex h-10 items-center gap-2 rounded-full bg-cyan-electric px-3 text-[13px] font-bold text-midnight shadow-glow-cyan transition hover:-translate-y-0.5 hover:bg-emerald-mint sm:px-4" data-open-connect aria-label="Connect Account or Device">
+            <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span class="hidden lg:inline">Connect Account or Device</span>
+            <span class="hidden sm:inline lg:hidden">Connect</span>
+          </button>
+
+          <!-- Notifications -->
+          <div class="relative" data-dropdown="notifications">
+            <button type="button" class="relative flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-midnight" data-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Notifications">
+              <svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-bell"/></svg>
+              <span id="notif-badge" class="absolute -right-0.5 -top-0.5 flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-coral-red px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">3</span>
+            </button>
+            <div class="dropdown-menu dropdown-notifications absolute right-0 top-[calc(100%+0.6rem)] z-50 hidden w-[min(calc(100vw-2rem),22.5rem)] rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_28px_70px_-24px_rgba(10,17,40,0.42)]" data-dropdown-menu role="menu" aria-label="Notifications">
+              <div class="flex items-center justify-between gap-3 px-3 pb-2 pt-1.5">
+                <p class="text-sm font-bold text-midnight">Notifications</p>
+                <button type="button" id="mark-all-read" class="rounded-full px-2 py-1 text-[11px] font-bold text-cyan-700 transition hover:bg-cyan-50 hover:text-cyan-900">Mark all as read</button>
+              </div>
+              <div id="notifications-list" class="space-y-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <div class="relative" data-dropdown="profile">
+            <button type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-mint to-cyan-electric text-sm font-bold text-midnight shadow-sm ring-2 ring-white transition hover:brightness-105" data-dropdown-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Open profile menu">
+              <span data-profile-initials>A</span>
+            </button>
+            <div class="dropdown-menu absolute right-0 top-[calc(100%+0.6rem)] z-50 hidden w-[16.5rem] rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_28px_70px_-24px_rgba(10,17,40,0.42)]" data-dropdown-menu role="menu" aria-label="Profile">
+              <div class="flex items-center gap-3 rounded-xl bg-cloud px-3 py-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-mint to-cyan-electric text-sm font-bold text-midnight" data-profile-initials>A</span>
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-bold text-midnight" data-profile-name>Ada Okafor</span>
+                  <span class="block truncate text-xs text-slate-500" data-profile-email>ada.okafor@example.com</span>
+                </span>
+              </div>
+              <div class="my-1.5 h-px bg-slate-100"></div>
+              <button type="button" class="workspace-option" role="menuitem" data-legal="security">
+                <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-shield-check"/></svg>
+                <span class="flex-1 text-sm font-medium text-charcoal">Security &amp; encryption</span>
+              </button>
+              <button type="button" class="workspace-option" role="menuitem" data-legal="privacy">
+                <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-file-text"/></svg>
+                <span class="flex-1 text-sm font-medium text-charcoal">Privacy policy</span>
+              </button>
+              <div class="my-1.5 h-px bg-slate-100"></div>
+              <button type="button" class="workspace-option" role="menuitem" data-close-dashboard>
+                <svg class="icon h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-log-out"/></svg>
+                <span class="flex-1 text-sm font-medium text-charcoal">Back to website</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1320px] px-4 pb-14 pt-7 sm:px-6 lg:px-8 lg:pt-9">
+      <!-- Greeting -->
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span>
+            <span data-dashboard-workspace-name>Personal workspace</span>
+          </p>
+          <h1 class="mt-2 font-display text-[1.85rem] font-semibold leading-tight tracking-[-0.035em] text-midnight sm:text-[2.15rem]">Welcome back, <span data-profile-first-name>Ada</span>.</h1>
+          <p class="mt-1 text-sm text-slate-500">Here&rsquo;s your digital life at a glance.</p>
+        </div>
+        <div class="flex items-center gap-2.5 text-xs font-medium text-slate-500">
+          <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-mint"></span><span id="last-synced">Last synced just now</span></span>
+          <span class="text-slate-300" aria-hidden="true">•</span>
+          <button type="button" id="refresh-dashboard" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-midnight">
+            <svg class="icon h-3.5 w-3.5" id="refresh-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero widget: Live Safety Score -->
+      <section aria-labelledby="safety-heading" class="relative isolate mt-6 overflow-hidden rounded-[1.9rem] bg-midnight p-5 text-white shadow-[0_32px_80px_-40px_rgba(10,17,40,0.65)] sm:p-7 lg:p-9">
+        <div class="bg-grid-white mask-fade-center pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-cyan-electric/20 blur-[90px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-emerald-mint/15 blur-[90px]" aria-hidden="true"></div>
+
+        <div class="relative grid grid-cols-1 gap-7 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
+          <div class="relative mx-auto h-[9.5rem] w-[9.5rem] shrink-0 sm:h-[10.5rem] sm:w-[10.5rem] lg:mx-0">
+            <svg class="h-full w-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="8"/>
+              <circle class="score-ring-progress" data-ring-progress cx="60" cy="60" r="52" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="8"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="font-display text-[2.35rem] font-semibold leading-none tracking-[-0.03em] text-white" data-bind="score">92%</span>
+              <span class="mt-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-emerald-300">Safety Score</span>
+            </div>
+          </div>
+
+          <div class="text-center lg:text-left">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-300">Live Safety Score</p>
+            <h2 id="safety-heading" class="mt-2 font-display text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.15rem]">Your digital life is <span data-bind="score">92%</span> protected.</h2>
+            <p id="safety-subtext" class="mx-auto mt-3 max-w-[34rem] text-sm leading-6 text-slate-400 lg:mx-0">You&rsquo;re in good shape. Fix 2 remaining risks to reach 100%.</p>
+            <div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <button type="button" class="btn risk-cta btn-md" data-open-risks data-risk-cta>
+                <span data-bind="risk-label">Fix 2 Security Risks</span>
+                <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <span class="text-xs font-medium text-slate-500">Guided checklist &middot; takes about 2 minutes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- At-a-glance stats -->
+      <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="dash-card flex items-center gap-4 p-4 sm:p-5">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-slate-500">Protected accounts</p>
+            <p class="mt-0.5 font-display text-[1.45rem] font-semibold leading-none tracking-[-0.02em] text-midnight"><span data-bind="accounts-protected">2 of 3</span></p>
+            <p class="mt-1.5 truncate text-[11px] text-slate-400">In good standing right now</p>
+          </div>
+        </div>
+        <div class="dash-card flex items-center gap-4 p-4 sm:p-5">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-smartphone-check"/></svg></span>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-slate-500">Devices protected</p>
+            <p class="mt-0.5 font-display text-[1.45rem] font-semibold leading-none tracking-[-0.02em] text-midnight"><span data-bind="devices-protected">2 of 2</span></p>
+            <p class="mt-1.5 truncate text-[11px] text-slate-400">Clean scans &amp; active shields</p>
+          </div>
+        </div>
+        <div class="dash-card flex items-center gap-4 p-4 sm:p-5">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-gold/10 text-amber-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-shield-x"/></svg></span>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-slate-500">Threats blocked</p>
+            <p class="mt-0.5 font-display text-[1.45rem] font-semibold leading-none tracking-[-0.02em] text-midnight">14</p>
+            <p class="mt-1.5 truncate text-[11px] text-slate-400">In the last 30 days</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section A: Connected accounts -->
+      <section class="mt-9" aria-labelledby="accounts-title">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="accounts-title" class="font-display text-[1.55rem] font-semibold tracking-[-0.025em] text-midnight">Connected Accounts</h2>
+            <p class="mt-1 text-sm text-slate-500">Every account you&rsquo;ve linked to Kovara, in one secure view.</p>
+          </div>
+          <span id="accounts-count" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">3 connected</span>
+        </div>
+        <div id="accounts-grid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+      </section>
+
+      <!-- Sections B & C -->
+      <div class="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Section B: Connected devices -->
+        <section class="dash-card flex flex-col p-5 sm:p-6" aria-labelledby="devices-title">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+              <div>
+                <h2 id="devices-title" class="font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Connected Devices</h2>
+                <p class="mt-0.5 text-xs text-slate-500">Real-time device health</p>
+              </div>
+            </div>
+            <span id="devices-count" class="rounded-full bg-cloud px-2.5 py-1 text-[11px] font-semibold text-slate-500 ring-1 ring-inset ring-slate-200">2 devices</span>
+          </div>
+
+          <div id="devices-list" class="mt-5 flex flex-1 flex-col gap-3"></div>
+
+          <p class="mt-4 flex items-center gap-2 text-[11px] font-medium leading-5 text-slate-400">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-signal"/></svg></span>
+            Low-Data Mode on &middot; background checks use under 5MB/month
+          </p>
+        </section>
+
+        <!-- Section C: Live threat & activity feed -->
+        <section class="dash-card flex flex-col p-5 sm:p-6" aria-labelledby="activity-title">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#i-activity"/></svg></span>
+              <div>
+                <h2 id="activity-title" class="font-display text-xl font-semibold tracking-[-0.02em] text-midnight">Live Threat &amp; Activity</h2>
+                <p class="mt-0.5 text-xs text-slate-500">What Kovara is handling for you</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-mint/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+              <span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-mint opacity-70"></span><span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-mint"></span></span>
+              Live
+            </span>
+          </div>
+
+          <ol id="activity-feed" class="feed-line relative mt-6 flex-1 space-y-0"></ol>
+
+          <p class="mt-4 border-t border-slate-100 pt-4 text-[11px] font-medium leading-5 text-slate-400">Only security events that need your attention appear here. Everything else is handled quietly in the background.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200/80 bg-white/60">
+      <div class="mx-auto flex w-full max-w-[1320px] flex-col gap-3 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>Demo preview — no real accounts are connected and no data leaves your browser.</p>
+        <button type="button" class="inline-flex items-center gap-1.5 self-start font-bold text-cyan-700 transition hover:text-midnight sm:self-auto" data-close-dashboard>
+          Back to website
+          <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       SIGN-UP MODAL
+       ====================================================================== -->
+  <div class="modal" id="signup-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-scroll">
+      <div class="modal-dialog max-w-[32.5rem] overflow-hidden rounded-[1.9rem] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+        <div class="relative overflow-hidden bg-midnight px-6 pb-6 pt-7 text-white sm:px-8">
+          <div class="bg-grid-white pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-cyan-electric/25 blur-3xl" aria-hidden="true"></div>
+          <button type="button" class="modal-close modal-close-light absolute right-4 top-4 z-10" data-modal-close aria-label="Close sign-up">
+            <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+          <div class="relative">
+            <span id="signup-plan-badge" class="inline-flex items-center gap-2 rounded-full border border-emerald-mint/25 bg-emerald-mint/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-300">
+              <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-shield-check"/></svg>
+              Starter &middot; Free Forever
+            </span>
+            <h2 id="signup-title" class="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[2rem]">Create your free Kovara account</h2>
+            <p id="signup-subtitle" class="mt-2 max-w-[26rem] text-sm leading-6 text-slate-400">One master login. Every account and device protected from one calm dashboard.</p>
+          </div>
+        </div>
+
+        <div class="px-6 py-6 sm:px-8 sm:py-7">
+          <form id="signup-form" novalidate>
+            <div id="signup-plan-summary" class="rounded-2xl border border-slate-200 bg-cloud/80 p-4"></div>
+
+            <div class="mt-5 grid gap-4">
+              <div>
+                <label for="signup-name" class="field-label">Full name</label>
+                <input type="text" id="signup-name" name="name" class="field-input" placeholder="Ada Okafor" autocomplete="name" required aria-describedby="signup-error" data-autofocus>
+              </div>
+              <div>
+                <label for="signup-email" class="field-label">Primary email address</label>
+                <input type="email" id="signup-email" name="email" class="field-input" placeholder="you@example.com" autocomplete="email" inputmode="email" required aria-describedby="signup-error">
+              </div>
+            </div>
+
+            <label class="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-emerald-mint/40">
+              <input type="checkbox" id="signup-passkey" name="passkey" class="mt-0.5 h-[1.05rem] w-[1.05rem] shrink-0 rounded accent-emerald-mint" checked>
+              <span class="min-w-0">
+                <span class="flex items-center gap-1.5 text-[13px] font-bold text-midnight">
+                  <svg class="icon h-3.5 w-3.5 text-emerald-600" aria-hidden="true"><use href="#i-key"/></svg>
+                  Enable biometric or authenticator protection
+                </span>
+                <span class="mt-1 block text-xs leading-5 text-slate-500">Use a passkey, fingerprint, Face ID, or authenticator app to protect your master account. No raw passwords are stored by Kovara.</span>
+              </span>
+            </label>
+
+            <p id="signup-error" class="mt-4 hidden rounded-xl border border-coral-red/20 bg-coral-red/[0.06] px-3.5 py-2.5 text-xs font-semibold leading-5 text-red-700" role="alert"></p>
+
+            <button type="submit" id="signup-submit" class="btn btn-primary btn-md mt-5 w-full">
+              Create My Free Account
+              <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <p class="mt-3 text-center text-[11px] leading-5 text-slate-400">Prototype experience &mdash; no payment is taken and no data leaves your browser.</p>
+          </form>
+
+          <div id="signup-success" class="hidden text-center" aria-live="polite">
+            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-mint/10 text-emerald-600">
+              <svg class="icon h-8 w-8" aria-hidden="true"><use href="#i-shield-check"/></svg>
+            </span>
+            <h3 id="signup-success-title" class="mt-4 font-display text-[1.6rem] font-semibold tracking-[-0.025em] text-midnight">Your Kovara vault is ready.</h3>
+            <p id="signup-success-copy" class="mx-auto mt-2 max-w-[24rem] text-sm leading-6 text-slate-500">Your master account is set up. Next, connect your first account to start monitoring.</p>
+            <div class="mx-auto mt-5 grid max-w-[22rem] gap-2 text-left">
+              <div class="flex items-center gap-2.5 rounded-xl bg-cloud px-3.5 py-2.5 text-xs font-semibold text-slate-700"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span> Vault created and encrypted</div>
+              <div class="flex items-center gap-2.5 rounded-xl bg-cloud px-3.5 py-2.5 text-xs font-semibold text-slate-700"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-mint/15 text-emerald-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-check"/></svg></span> <span id="signup-check-passkey">Master login protection enabled</span></div>
+              <div class="flex items-center gap-2.5 rounded-xl bg-cloud px-3.5 py-2.5 text-xs font-semibold text-slate-700"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-cyan-electric/15 text-cyan-700"><svg class="icon h-3 w-3" aria-hidden="true"><use href="#i-arrow-right"/></svg></span> Connect your first account in the dashboard</div>
+            </div>
+            <button type="button" id="signup-open-dashboard" class="btn btn-primary btn-md mt-6 w-full">
+              Open My Dashboard
+              <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SECURITY CHECKLIST MODAL
+       ====================================================================== -->
+  <div class="modal" id="risks-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-scroll">
+      <div class="modal-dialog max-w-[39rem] rounded-[1.9rem] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="risks-title">
+        <div class="flex items-start justify-between gap-4 px-6 pb-2 pt-6 sm:px-8 sm:pt-7">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-600">Guided checklist</p>
+            <h2 id="risks-title" class="mt-2 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-midnight sm:text-[1.85rem]">Security Checklist</h2>
+            <p id="risks-subtitle" class="mt-2 text-sm leading-6 text-slate-500"></p>
+          </div>
+          <button type="button" class="modal-close" data-modal-close aria-label="Close checklist">
+            <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div id="risks-content" class="space-y-3.5 px-6 pb-7 pt-4 sm:px-8"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ACCOUNT DETAILS MODAL
+       ====================================================================== -->
+  <div class="modal" id="account-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-scroll">
+      <div class="modal-dialog max-w-[31rem] rounded-[1.9rem] bg-white p-6 shadow-2xl sm:p-7" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-700">Account details</p>
+            <h2 id="account-modal-title" class="mt-2 font-display text-[1.6rem] font-semibold tracking-[-0.025em] text-midnight">Account</h2>
+          </div>
+          <button type="button" class="modal-close" data-modal-close aria-label="Close account details">
+            <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div id="account-modal-body" class="mt-5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CONNECT ACCOUNT / DEVICE MODAL
+       ====================================================================== -->
+  <div class="modal" id="connect-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-scroll">
+      <div class="modal-dialog max-w-[40rem] rounded-[1.9rem] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="connect-title">
+        <div class="flex items-start justify-between gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-7">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-700">Quick action</p>
+            <h2 id="connect-title" class="mt-2 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-midnight">Connect something new</h2>
+            <p class="mt-2 max-w-[31rem] text-sm leading-6 text-slate-500">Link an account or device in seconds. Access is encrypted and read-only &mdash; Kovara never stores your raw passwords.</p>
+          </div>
+          <button type="button" class="modal-close" data-modal-close aria-label="Close connect dialog">
+            <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+
+        <div class="px-6 pb-6 sm:px-8 sm:pb-7">
+          <div class="inline-flex rounded-full bg-cloud p-1 ring-1 ring-inset ring-slate-200" role="tablist" aria-label="What do you want to connect?">
+            <button type="button" id="connect-tab-account" class="connect-tab is-active" role="tab" aria-selected="true" aria-controls="connect-panel-account" data-connect-tab="account">Account</button>
+            <button type="button" id="connect-tab-device" class="connect-tab" role="tab" aria-selected="false" aria-controls="connect-panel-device" data-connect-tab="device">Device</button>
+          </div>
+
+          <!-- Account panel -->
+          <div id="connect-panel-account" class="mt-5" role="tabpanel" aria-labelledby="connect-tab-account">
+            <p class="text-[13px] font-semibold text-charcoal">Choose an account to protect</p>
+            <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <button type="button" class="connect-option" data-connect-group="account" data-connect-value="google" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-inset ring-slate-100">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.18c0-.64-.06-1.25-.17-1.84H12v3.48h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.7 2.91-4.2 2.91-7.03Z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.93-3.31.93-2.54 0-4.7-1.72-5.47-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75Z"/><path fill="#FBBC05" d="M6.53 13.84A5.86 5.86 0 0 1 6.22 12c0-.64.11-1.26.31-1.84V7.63H3.29a9.75 9.75 0 0 0 0 8.74l3.24-2.53Z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.19 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.24 2.53C7.3 7.85 9.46 6.13 12 6.13Z"/></svg>
+                </span>
+                <span>Google</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="account" data-connect-value="microsoft" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-inset ring-slate-100">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg>
+                </span>
+                <span>Microsoft</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="account" data-connect-value="meta" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-inset ring-slate-100">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C10.2 8.5 8.6 6.8 6.7 6.8 3.8 6.8 2 9.2 2 12s1.8 5.2 4.7 5.2c1.9 0 3.5-1.7 5.3-5.2Zm0 0c1.8 3.5 3.4 5.2 5.3 5.2 2.9 0 4.7-2.4 4.7-5.2s-1.8-5.2-4.7-5.2c-1.9 0-3.5 1.7-5.3 5.2Z" fill="none" stroke="#0866FF" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+                <span>Meta</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="account" data-connect-value="x" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-inset ring-slate-100">
+                  <svg class="icon-fill h-4 w-4 text-midnight" aria-hidden="true"><use href="#i-social-x"/></svg>
+                </span>
+                <span>X / Twitter</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="account" data-connect-value="linkedin" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-inset ring-slate-100">
+                  <svg class="icon-fill h-5 w-5 text-[#0A66C2]" aria-hidden="true"><use href="#i-social-linkedin"/></svg>
+                </span>
+                <span>LinkedIn</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="account" data-connect-value="apple" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-inset ring-slate-100">
+                  <svg class="h-5 w-4 fill-midnight" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-36.8-2.8-77 21.4-91.7 21.4-15.6 0-50.1-20.4-78.1-20.4C61.6 140.6 4 184.4 4 274.1c0 40.3 14.8 82 34.4 117.3 17.6 31.2 43.2 66.6 74 65.4 29.9-1.2 41.2-19.3 77.3-19.3s46.4 19.3 78.1 18.7c32.1-.6 58.5-31.8 75.3-63.1 16.2-30.2 22.9-60.2 23.6-61.7-39.8-18.8-48-69.2-48-62.7ZM262.8 100.5c16.8-20.4 27.6-48.7 24.6-77.2-24 1-53.1 16-70.3 36.4-15.1 17.4-28.3 45.8-24.8 72.9 26.8 2.1 54.1-12.4 70.5-32.1Z"/></svg>
+                </span>
+                <span>Apple ID</span>
+              </button>
+              <button type="button" class="connect-option col-span-2 sm:col-span-3" data-connect-group="account" data-connect-value="custom" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700">
+                  <svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-mail"/></svg>
+                </span>
+                <span class="flex-1">Custom email monitoring</span>
+                <span class="text-[11px] font-medium text-slate-400">Any email address</span>
+              </button>
+            </div>
+
+            <div id="connect-custom-email-wrap" class="mt-3 hidden">
+              <label for="connect-custom-email" class="field-label">Email address to monitor</label>
+              <input type="email" id="connect-custom-email" class="field-input" placeholder="name@yourdomain.com" autocomplete="off">
+            </div>
+
+            <p class="mt-4 flex items-start gap-2.5 rounded-xl bg-cloud px-3.5 py-3 text-xs leading-5 text-slate-500">
+              <svg class="icon mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true"><use href="#i-lock"/></svg>
+              You approve access on the provider&rsquo;s own secure page. Kovara receives encrypted, read-only permissions and never sees your password.
+            </p>
+          </div>
+
+          <!-- Device panel -->
+          <div id="connect-panel-device" class="mt-5 hidden" role="tabpanel" aria-labelledby="connect-tab-device">
+            <p class="text-[13px] font-semibold text-charcoal">Choose a device to protect</p>
+            <div class="mt-3 grid grid-cols-2 gap-2.5">
+              <button type="button" class="connect-option" data-connect-group="device" data-connect-value="android" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-mint/10 text-emerald-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <span>Android phone or tablet</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="device" data-connect-value="iphone" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-electric/10 text-cyan-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <span>iPhone or iPad</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="device" data-connect-value="windows" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+                <span>Windows PC or laptop</span>
+              </button>
+              <button type="button" class="connect-option" data-connect-group="device" data-connect-value="mac" aria-pressed="false">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700"><svg class="icon h-[1.15rem] w-[1.15rem]" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+                <span>Mac</span>
+              </button>
+            </div>
+
+            <p class="mt-4 flex items-start gap-2.5 rounded-xl bg-cloud px-3.5 py-3 text-xs leading-5 text-slate-500">
+              <svg class="icon mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true"><use href="#i-signal"/></svg>
+              Low-Data Mode keeps background device checks under 5MB per month on mobile networks. You can pause monitoring at any time.
+            </p>
+          </div>
+
+          <p id="connect-error" class="mt-4 hidden rounded-xl border border-coral-red/20 bg-coral-red/[0.06] px-3.5 py-2.5 text-xs font-semibold leading-5 text-red-700" role="alert"></p>
+
+          <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
+            <button type="button" class="btn btn-outline btn-md w-full sm:w-auto" data-modal-close>Cancel</button>
+            <button type="button" id="connect-continue" class="btn btn-primary btn-md w-full sm:w-auto" disabled>
+              Continue securely
+              <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CONFIRMATION MODAL
+       ====================================================================== -->
+  <div class="modal" id="confirm-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-scroll">
+      <div class="modal-dialog max-w-[27rem] rounded-[1.9rem] bg-white p-6 text-center shadow-2xl sm:p-7" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-gold/12 text-amber-600">
+          <svg class="icon h-6 w-6" aria-hidden="true"><use href="#i-lock"/></svg>
+        </span>
+        <h2 id="confirm-title" class="mt-4 font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.025em] text-midnight">Remote lock device?</h2>
+        <p id="confirm-body" class="mt-2.5 text-sm leading-6 text-slate-500"></p>
+        <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+          <button type="button" class="btn btn-outline btn-md flex-1" data-modal-close>Cancel</button>
+          <button type="button" id="confirm-action" class="btn btn-dark btn-md flex-1">Lock device</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       LEGAL / TRUST CENTER MODAL
+       ====================================================================== -->
+  <div class="modal" id="legal-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-scroll">
+      <div class="modal-dialog max-w-[46rem] overflow-hidden rounded-[1.9rem] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5 sm:px-8">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-700">Kovara Trust Center</p>
+            <h2 id="legal-title" class="mt-1.5 font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.025em] text-midnight">Security &amp; Encryption</h2>
+          </div>
+          <button type="button" class="modal-close" data-modal-close aria-label="Close document">
+            <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div id="legal-body" class="legal-prose px-6 py-6 sm:px-8 sm:py-7"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast stack -->
+  <div id="toast-stack" class="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ======================================================================
+       LEGAL DOCUMENT TEMPLATES
+       ====================================================================== -->
+  <template id="legal-privacy">
+    <p class="legal-lead">Plain-English summary: We collect only what we need to protect your accounts, we never see or store your raw passwords, and we do not sell your personal data.</p>
+    <h3>1. Who we are</h3>
+    <p>Kovara (&ldquo;Kovara&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides account and device security monitoring through usekovara.com and related apps. For the purposes of the Nigeria Data Protection Act 2023 (NDPA), Kovara acts as a data controller for account and billing information, and as a data processor when you connect third-party accounts for monitoring.</p>
+    <h3>2. What we collect</h3>
+    <ul>
+      <li><strong>Account details:</strong> your name, email address, workspace name, and plan.</li>
+      <li><strong>Connected account data:</strong> encrypted OAuth tokens and limited metadata such as login health, security settings, and breach exposure. We do not receive your raw passwords.</li>
+      <li><strong>Device data:</strong> device model, operating system, security posture, IP address, and basic diagnostic data needed to detect threats.</li>
+      <li><strong>Billing data:</strong> plan, currency, and payment references. Card and bank details are handled by our payment processors, Paystack and Flutterwave; we do not store full card numbers.</li>
+      <li><strong>Usage data:</strong> security events, alerts, and your interactions with the dashboard.</li>
+    </ul>
+    <h3>3. How we use your data</h3>
+    <p>We use personal data to provide and secure the service, send breach and takeover alerts, process subscriptions, prevent fraud, comply with law, and improve our products. Depending on the activity, we rely on your consent, performance of a contract, legal obligations, or our legitimate interests in keeping the service secure.</p>
+    <h3>4. What we never do</h3>
+    <p>We do not view or store your raw passwords, we do not sell your personal data, and we do not use connected account data for advertising.</p>
+    <h3>5. Who we share it with</h3>
+    <p>We share data only with service providers that help us operate Kovara (for example, cloud hosting, payment, and messaging providers), under written confidentiality and security obligations. We may disclose data where required by law or to protect users and the public from harm.</p>
+    <h3>6. Storage and security</h3>
+    <p>Data is encrypted using AES-256 at rest and TLS 1.3 in transit. Access is restricted to authorised personnel on a need-to-know basis, and OAuth connections are read-only. See our <button type="button" class="legal-link" data-legal-switch="security">Security &amp; Encryption</button> page for more detail.</p>
+    <h3>7. How long we keep it</h3>
+    <p>We keep personal data for as long as your account is active or as needed to provide the service. When you delete your account, we delete or anonymise connected-account data within a reasonable period, unless we are required to retain it by law.</p>
+    <h3>8. Your rights under the NDPA</h3>
+    <p>You may request access to, correction of, or deletion of your personal data; object to or restrict certain processing; request a portable copy of data you provided; and withdraw consent where processing relies on consent. To exercise these rights, email <a href="mailto:hello@usekovara.com">hello@usekovara.com</a>. You may also lodge a complaint with the Nigeria Data Protection Commission (NDPC).</p>
+    <h3>9. International transfers</h3>
+    <p>Some of our service providers may process data outside Nigeria. Where this happens, we use appropriate safeguards required by the NDPA, including contractual protections and transfer mechanisms recognised under applicable law.</p>
+    <h3>10. Contact us</h3>
+    <p>Questions about this policy or your data? Email <a href="mailto:hello@usekovara.com">hello@usekovara.com</a> or <a href="mailto:support@usekovara.com">support@usekovara.com</a>. We may update this policy from time to time and will post the latest version here.</p>
+    <p class="legal-meta">Last updated: 31 December 2026</p>
+  </template>
+
+  <template id="legal-terms">
+    <p class="legal-lead">Plain-English summary: Use Kovara honestly, keep your master login safe, and understand that no security tool can promise 100% protection.</p>
+    <h3>1. Acceptance of these terms</h3>
+    <p>By creating a Kovara account or using our website, apps, or security services (together, the &ldquo;Service&rdquo;), you agree to these Terms of Service. If you use the Service for a household, company, or other organisation, you confirm that you have authority to accept these terms on its behalf.</p>
+    <h3>2. Your account</h3>
+    <p>You must provide accurate sign-up information, keep your master login and authenticator credentials secure, and tell us promptly if you believe your Kovara account has been compromised. You are responsible for activity carried out through your workspace, including activity by family members or team members you invite.</p>
+    <h3>3. What Kovara does</h3>
+    <p>Kovara monitors connected accounts and devices for security threats, sends alerts, provides a live Safety Score, and offers guided remediation and emergency lockdown tools. Alerts and scores are risk indicators, not guarantees. Some actions, such as remote locks, depend on your device being online and on third-party platforms functioning normally.</p>
+    <h3>4. Connected accounts and devices</h3>
+    <p>You authorise Kovara to access connected accounts and devices only for the security monitoring you enable, using encrypted, read-only OAuth tokens or permissions. Your use of third-party services is also governed by their own terms. You can disconnect an account or device at any time from the dashboard.</p>
+    <h3>5. Plans, trials, and billing</h3>
+    <ul>
+      <li><strong>Starter</strong> is free forever and includes the limits described on our pricing page.</li>
+      <li><strong>Kovara Pro</strong> costs &#8358;3,500 per month (or US$3.50 per month) after a 14-day free trial. If you do not cancel before the trial ends, paid billing begins.</li>
+      <li><strong>Kovara Family / Team</strong> costs &#8358;9,500 per month (or US$9.50 per month).</li>
+      <li>Local-currency prices may be offered in NGN, USD, GHS, KES, and ZAR at checkout. Payments are processed in advance by Paystack, Flutterwave, or another provider we make available. Card, bank transfer, and USSD may be available depending on your provider and region.</li>
+      <li>Subscriptions renew automatically each billing period until cancelled. Cancelling stops future charges and your paid features remain available until the end of the current period. Except where required by law, fees already paid are non-refundable. We may change prices with reasonable advance notice.</li>
+    </ul>
+    <h3>6. Acceptable use</h3>
+    <p>You agree not to use the Service unlawfully, to access accounts or devices you are not authorised to protect, to probe or disrupt our systems, to reverse engineer the Service, or to resell it without our written permission. We may suspend accounts that create a security, legal, or abuse risk.</p>
+    <h3>7. Emergency lockdown and recovery</h3>
+    <p>Emergency lockdown is a best-effort tool that helps you end sessions and secure linked accounts. It does not replace action from your banks, email providers, or device manufacturers. Always keep independent backups and recovery codes. We are not responsible for data loss or delays caused by a device being offline or a third party failing to act.</p>
+    <h3>8. No absolute guarantee</h3>
+    <p>No security service can detect or prevent every threat. Kovara is provided on an &ldquo;as available&rdquo; basis, and we do not warrant that the Service will be uninterrupted, error-free, or that every malicious link, breach, or intrusion will be caught. Nothing in these terms limits rights you have under Nigerian law that cannot lawfully be limited.</p>
+    <h3>9. Limitation of liability</h3>
+    <p>To the fullest extent permitted by law, Kovara is not liable for indirect, incidental, special, or consequential losses, or for loss of profits, data, or goodwill. Our total liability arising out of the Service is limited to the amount you paid us in the three months before the claim (or &#8358;10,000 for free accounts).</p>
+    <h3>10. Termination</h3>
+    <p>You may stop using the Service and delete your account at any time. We may suspend or terminate access for breach of these terms, legal requirements, or non-payment. Sections that by their nature should survive termination, including payment obligations and liability limits, will continue to apply.</p>
+    <h3>11. Governing law</h3>
+    <p>These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of Lagos State have jurisdiction, without limiting any mandatory consumer protections available to you. If any provision is found unenforceable, the rest remains in effect.</p>
+    <h3>12. Contact</h3>
+    <p>Questions about these terms? Email <a href="mailto:support@usekovara.com">support@usekovara.com</a> or <a href="mailto:hello@usekovara.com">hello@usekovara.com</a>.</p>
+    <p class="legal-meta">Last updated: 31 December 2026</p>
+  </template>
+
+  <template id="legal-security">
+    <p class="legal-lead">Your accounts stay yours. Kovara is built to monitor your security without ever holding the keys to your raw passwords.</p>
+    <h3>Encryption at rest: AES-256</h3>
+    <p>Data stored by Kovara &mdash; including account metadata, encrypted OAuth tokens, device records, and security logs &mdash; is encrypted at rest using AES-256, the same standard used by banks and major cloud providers. Encryption keys are managed separately from application data and access is tightly restricted.</p>
+    <h3>Encryption in transit: TLS 1.3</h3>
+    <p>All traffic between your browser, the Kovara apps, and our servers is protected with TLS 1.3. We enforce HTTPS, use modern cipher suites, and monitor certificate health so your data cannot be quietly intercepted or altered in transit.</p>
+    <h3>Read-only OAuth, encrypted tokens</h3>
+    <p>When you connect an email, social, cloud, or fintech account, you approve access on the provider&rsquo;s own secure page. Kovara requests read-only security and health permissions only, stores the resulting OAuth tokens in encrypted form, and never asks for your account password. You can revoke access at any time from the dashboard or from the provider&rsquo;s security settings.</p>
+    <h3>Zero-knowledge security checks</h3>
+    <p>We monitor login health and breach exposure using metadata, provider security signals, and zero-knowledge checks. We do not need to read your messages, files, or transactions, and we do not store your raw passwords. When alerts are generated, we share only the details you need to act.</p>
+    <h3>Least-privilege access</h3>
+    <p>Only a small number of authorised Kovara personnel can access production systems, and only when required to operate, secure, or support the Service. Access is logged, reviewed, and protected with strong authentication, including phishing-resistant methods for administrative accounts.</p>
+    <h3>Continuous monitoring and low-data checks</h3>
+    <p>Heavy threat intelligence runs in the cloud, while lightweight device checks are designed to use under 5MB per month. This keeps protection always-on without draining your battery or mobile data. We continuously monitor our infrastructure for anomalies and apply security updates promptly.</p>
+    <h3>Alerts that reach you</h3>
+    <p>For Pro subscribers, takeover alerts can be delivered by WhatsApp, SMS, and email so you can act even when you are offline from email. Alert delivery partners are integrated through reputable messaging providers and receive only the minimum information needed to deliver the message.</p>
+    <h3>Responsible disclosure</h3>
+    <p>If you believe you have found a vulnerability in Kovara, email <a href="mailto:security@usekovara.com">security@usekovara.com</a> with enough detail for us to reproduce the issue. Please give us a reasonable opportunity to investigate and fix it before public disclosure, and do not access or modify other users&rsquo; data while testing. We aim to acknowledge reports within two business days.</p>
+    <p class="legal-meta">Last reviewed: 31 December 2026</p>
+  </template>
+
+  <template id="legal-ndpa">
+    <p class="legal-lead">Privacy is a right, not a feature. Kovara is committed to handling personal data in line with the Nigeria Data Protection Act 2023 (NDPA).</p>
+    <h3>Our commitment</h3>
+    <p>Kovara processes personal data lawfully, fairly, and transparently. We follow the NDPA&rsquo;s core principles: purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, and accountability. We collect only what we need to protect your accounts and devices, and we keep it only for as long as needed.</p>
+    <h3>What this means in practice</h3>
+    <ul>
+      <li><strong>Lawful basis:</strong> we rely on your consent, contract performance, legal obligations, or legitimate security interests as appropriate for each processing activity.</li>
+      <li><strong>Privacy by design:</strong> read-only OAuth access and zero-knowledge checks mean we never see or store your raw passwords.</li>
+      <li><strong>No selling of data:</strong> we do not sell your personal data or use connected account data for advertising.</li>
+      <li><strong>Security safeguards:</strong> AES-256 encryption at rest and TLS 1.3 in transit, with least-privilege internal access.</li>
+      <li><strong>Vendor accountability:</strong> service providers process data under written confidentiality and security obligations.</li>
+    </ul>
+    <h3>Your rights as a data subject</h3>
+    <p>Under the NDPA you have the right to be informed about how your data is used; to access a copy of your personal data; to request correction of inaccurate data; to request deletion; to object to or restrict certain processing; to data portability; and to withdraw consent where processing relies on consent.</p>
+    <h3>How to exercise your rights</h3>
+    <p>Email <a href="mailto:hello@usekovara.com">hello@usekovara.com</a> with your request. We may need to verify your identity before acting. We aim to respond within the timelines required by the NDPA and applicable regulations. You also have the right to lodge a complaint with the <strong>Nigeria Data Protection Commission (NDPC)</strong>.</p>
+    <h3>International transfers</h3>
+    <p>Where our service providers process data outside Nigeria, we put appropriate safeguards in place as required by the NDPA, including contractual protections and recognised transfer mechanisms.</p>
+    <h3>Data protection contact</h3>
+    <p>For privacy questions, data subject requests, or NDPA concerns, contact <a href="mailto:hello@usekovara.com">hello@usekovara.com</a>. For account security or vulnerability reports, contact <a href="mailto:security@usekovara.com">security@usekovara.com</a>. See also our <button type="button" class="legal-link" data-legal-switch="privacy">Privacy Policy</button> and <button type="button" class="legal-link" data-legal-switch="security">Security &amp; Encryption</button> pages.</p>
+    <p class="legal-meta">Last reviewed: 31 December 2026</p>
+  </template>
+</body>
+</html>

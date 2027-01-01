@@ -1,0 +1,15 @@
+{
+  "name": "kovara",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kovara — personal cyber command center landing page and interactive dashboard demo.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/kovara.css -o ./assets/css/kovara.css --minify",
+    "watch:css": "tailwindcss -i ./src/kovara.css -o ./assets/css/kovara.css --watch",
+    "serve": "npx --yes serve . -l 4173"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
