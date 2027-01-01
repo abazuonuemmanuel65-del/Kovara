@@ -42,7 +42,7 @@ npm run serve
 - **How It Works in 3 Simple Steps**.
 - **Dashboard tour** with a decorative app window.
 - **Trust & compliance** — NDPA, AES-256 / TLS 1.3, Paystack & Flutterwave, cards / bank transfer / USSD, WhatsApp / SMS / email alerts, Low-Data Mode (<5 MB per month), and NGN / USD / GHS / KES / ZAR billing.
-- **Pricing** — Starter (Free Forever), Kovara Pro (₦3,500/month or $3.50/mo), and Kovara Family / Team (₦9,500/month or $9.50/mo).
+- **Pricing** — Starter (Free Forever), Kovara Pro (₦3,500/month or $3.50/mo), and Kovara Family / Team (₦9,500/month or $9.50/mo), with an NGN / USD display toggle that keeps the equivalent visible on every plan and in the sign-up summary. Plan cards tilt upward on hover with a cursor-tracked light wash; keyboard focus gets a quieter version, and reduced-motion or touch users see no tilt.
 - **FAQ** accordion with the three verbatim questions and answers.
 - **Final CTA** and a **footer** with contact emails, social links, NDPA statement, and legal / security links.
 

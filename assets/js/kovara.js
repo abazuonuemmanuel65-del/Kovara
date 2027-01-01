@@ -63,9 +63,11 @@
       badge: 'Starter · Free Forever',
       title: 'Create your free Kovara account',
       subtitle: 'One master login. Every account and device protected from one calm dashboard.',
-      price: 'Free Forever',
       priceSuffix: '',
-      altPrice: '',
+      prices: {
+        NGN: { price: 'Free Forever', altPrice: '₦0 / $0 · no card required' },
+        USD: { price: 'Free Forever', altPrice: '$0 / ₦0 · no card required' }
+      },
       note: 'Free forever. No credit card required.',
       features: [
         'Up to 3 connected accounts & 1 device',
@@ -82,9 +84,11 @@
       badge: 'Kovara Pro · 14-day free trial',
       title: 'Start your Kovara Pro trial',
       subtitle: 'Complete, real-time protection for your accounts and devices. Free for 14 days.',
-      price: '₦3,500',
+      prices: {
+        NGN: { price: '₦3,500', altPrice: 'or $3.50/mo' },
+        USD: { price: '$3.50', altPrice: 'or ₦3,500/mo' }
+      },
       priceSuffix: '/month',
-      altPrice: 'or $3.50/mo',
       note: '14-day free trial. No charge today — cancel anytime.',
       features: [
         'Unlimited accounts & up to 5 devices',
@@ -100,11 +104,17 @@
     family: {
       name: 'Kovara Family / Team',
       badge: 'Family / Team · ₦9,500/month',
+      badges: {
+        NGN: 'Family / Team · ₦9,500/month',
+        USD: 'Family / Team · $9.50/month'
+      },
       title: 'Protect your family or team',
       subtitle: 'One shared shield for up to 5 members and 20 devices, managed from a central dashboard.',
-      price: '₦9,500',
+      prices: {
+        NGN: { price: '₦9,500', altPrice: 'or $9.50/mo' },
+        USD: { price: '$9.50', altPrice: 'or ₦9,500/mo' }
+      },
       priceSuffix: '/month',
-      altPrice: 'or $9.50/mo',
       note: 'Up to 5 members & 20 devices. Billed monthly after your workspace is set up.',
       features: [
         'Up to 5 members & 20 devices',
@@ -117,6 +127,19 @@
       welcome: 'Your Family & Team workspace is ready. Welcome, {name}.'
     }
   };
+
+  const CURRENCY_INFO = {
+    NGN: {
+      label: 'Nigerian Naira (NGN)',
+      note: 'Prices shown in Nigerian Naira (₦). USD equivalent shown on each plan.'
+    },
+    USD: {
+      label: 'US Dollar (USD)',
+      note: 'Prices shown in US Dollars ($). Nigerian Naira (₦) equivalent shown on each plan.'
+    }
+  };
+
+  let displayCurrency = 'NGN';
 
   const PROVIDER_META = {
     gmail: {
@@ -715,11 +738,12 @@
   function renderSignupSummary(plan) {
     const summary = $('#signup-plan-summary');
     if (!summary) return;
+    const priceInfo = (plan.prices && plan.prices[displayCurrency]) || { price: '', altPrice: '' };
     const suffix = plan.priceSuffix
       ? `<span class="font-sans text-[11px] font-medium text-slate-500">${esc(plan.priceSuffix)}</span>`
       : '';
-    const alt = plan.altPrice
-      ? `<p class="mt-0.5 text-[11px] text-slate-500">${esc(plan.altPrice)}</p>`
+    const alt = priceInfo.altPrice
+      ? `<p class="mt-0.5 text-[11px] text-slate-500">${esc(priceInfo.altPrice)}</p>`
       : '';
 
     summary.innerHTML = `
@@ -729,7 +753,7 @@
           <p class="mt-1 font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.02em] text-midnight">${esc(plan.name)}</p>
         </div>
         <div class="shrink-0 text-right">
-          <p class="font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.02em] text-midnight">${esc(plan.price)}${suffix}</p>
+          <p class="font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.02em] text-midnight">${esc(priceInfo.price)}${suffix}</p>
           ${alt}
         </div>
       </div>
@@ -764,7 +788,8 @@
     closeMobileMenu();
     closeAllDropdowns();
 
-    if (badge) badge.innerHTML = `${icon('shield-check', 'h-3.5 w-3.5')}<span>${esc(plan.badge)}</span>`;
+    const badgeText = plan.badges ? plan.badges[displayCurrency] || plan.badge : plan.badge;
+    if (badge) badge.innerHTML = `${icon('shield-check', 'h-3.5 w-3.5')}<span>${esc(badgeText)}</span>`;
     if (title) title.textContent = plan.title;
     if (subtitle) subtitle.textContent = plan.subtitle;
 
@@ -1817,6 +1842,110 @@
   }
 
   /* ------------------------------------------------------------------------
+     Pricing: display currency & interactive plan cards
+     ------------------------------------------------------------------------ */
+
+  function swapPriceText(el, value) {
+    if (!el || el.textContent === value) return false;
+    if (el._priceSwapTimer) window.clearTimeout(el._priceSwapTimer);
+    el.classList.remove('price-swap');
+    el.textContent = value;
+    void el.offsetWidth;
+    el.classList.add('price-swap');
+    el._priceSwapTimer = window.setTimeout(() => {
+      el.classList.remove('price-swap');
+      el._priceSwapTimer = 0;
+    }, 420);
+    return true;
+  }
+
+  function applyCurrency(currency) {
+    if (!CURRENCY_INFO[currency]) return;
+    displayCurrency = currency;
+
+    $$('[data-currency]').forEach((button) => {
+      const active = button.dataset.currency === currency;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    $$('[data-price-plan]').forEach((card) => {
+      const plan = PLANS[card.dataset.pricePlan];
+      const priceInfo = plan && plan.prices && plan.prices[currency];
+      if (!priceInfo) return;
+      swapPriceText($('[data-price-main]', card), priceInfo.price);
+      swapPriceText($('[data-price-alt]', card), priceInfo.altPrice);
+    });
+
+    const note = $('[data-currency-note]');
+    if (note) note.textContent = CURRENCY_INFO[currency].note;
+  }
+
+  function initPlanCards() {
+    $$('[data-plan-card]').forEach((card) => {
+      let frame = 0;
+      let lastEvent = null;
+
+      const finePointer = () =>
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      const reset = () => {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        lastEvent = null;
+        card.classList.remove('is-tilting');
+        ['--plan-rx', '--plan-ry', '--plan-mx', '--plan-my'].forEach((prop) =>
+          card.style.removeProperty(prop)
+        );
+      };
+
+      const update = () => {
+        frame = 0;
+        if (!lastEvent || !finePointer() || prefersReducedMotion()) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const px = Math.min(Math.max((lastEvent.clientX - rect.left) / rect.width, 0), 1);
+        const py = Math.min(Math.max((lastEvent.clientY - rect.top) / rect.height, 0), 1);
+
+        // Base tilt lifts the card and tips its top edge away; the pointer adds
+        // a small amount of horizontal parallax and moves the light source.
+        const tiltX = 3.2 + (0.5 - py) * 2.8;
+        const tiltY = (px - 0.5) * 5.2;
+        card.style.setProperty('--plan-rx', `${tiltX.toFixed(2)}deg`);
+        card.style.setProperty('--plan-ry', `${tiltY.toFixed(2)}deg`);
+        card.style.setProperty('--plan-mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--plan-my', `${(py * 100).toFixed(1)}%`);
+      };
+
+      card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch' || !finePointer() || prefersReducedMotion()) return;
+        card.classList.add('is-tilting');
+        lastEvent = event;
+        update();
+      });
+
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch' || !finePointer() || prefersReducedMotion()) return;
+        lastEvent = event;
+        if (!card.classList.contains('is-tilting')) card.classList.add('is-tilting');
+        if (!frame) frame = window.requestAnimationFrame(update);
+      });
+
+      card.addEventListener('pointerleave', reset);
+      card.addEventListener('pointercancel', reset);
+
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (motionQuery.addEventListener) motionQuery.addEventListener('change', reset);
+      else if (motionQuery.addListener) motionQuery.addListener(reset);
+    });
+
+    applyCurrency(displayCurrency);
+  }
+
+  /* ------------------------------------------------------------------------
      Sign-up form
      ------------------------------------------------------------------------ */
 
@@ -2001,6 +2130,12 @@
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
+
+    const currencyButton = target.closest('[data-currency]');
+    if (currencyButton) {
+      applyCurrency(currencyButton.dataset.currency);
+      return;
+    }
 
     const faqTrigger = target.closest('[data-faq-trigger]');
     if (faqTrigger) {
@@ -2222,6 +2357,7 @@
     applyWorkspaceUI();
     commitState();
     initReveal();
+    initPlanCards();
     updateHeaderState();
 
     if (window.location.hash === '#dashboard') {
